@@ -1,20 +1,20 @@
 import Link from "next/link";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
-import type { Portfolio } from "@/generated/prisma/client";
+import type { PortfolioSummary } from "@/lib/types";
 import { portfolioCategoryLabel } from "@/lib/categories";
 import { cn } from "@/lib/utils";
 import ProjectImage from "./ProjectImage";
 
-type Props = { project: Portfolio; featured?: boolean; priority?: boolean };
+type Props = { project: PortfolioSummary; featured?: boolean; priority?: boolean };
 
 const MAX_TAGS = 4;
 
-function Thumb({ project, priority, sizes }: { project: Portfolio; priority?: boolean; sizes: string }) {
+function Thumb({ project, priority, sizes }: { project: PortfolioSummary; priority?: boolean; sizes: string }) {
   const src = project.images[0];
   return src ? (
     <ProjectImage src={src} alt={`${project.title} preview`} sizes={sizes} priority={priority} />
   ) : (
-    <div className="flex h-full w-full items-center justify-center text-sm text-ink/40">No image</div>
+    <div className="flex h-full w-full items-center justify-center text-sm text-ink/80">No image</div>
   );
 }
 
@@ -72,9 +72,9 @@ export default function ProjectCard({ project, featured = false, priority = fals
           >
             {portfolioCategoryLabel(project.category)}
           </span>
-          <span className={featured ? "text-white/80" : "text-ink/60"}>{project.year}</span>
+          <span className={featured ? "text-white" : "text-ink/80"}>{project.year}</span>
           {project.role && (
-            <span className={featured ? "text-white/80" : "text-ink/60"}>· {project.role}</span>
+            <span className={featured ? "text-white" : "text-ink/80"}>· {project.role}</span>
           )}
         </div>
 
@@ -82,7 +82,7 @@ export default function ProjectCard({ project, featured = false, priority = fals
           <Link href={href} className="hover:underline underline-offset-4">{project.title}</Link>
         </h3>
 
-        <p className={cn("leading-relaxed", featured ? "text-white/90" : "line-clamp-2 text-ink/70", "text-sm md:text-base")}>
+        <p className={cn("leading-relaxed", featured ? "text-white/90" : "line-clamp-2 text-ink/80", "text-sm md:text-base")}>
           {project.summary}
         </p>
 

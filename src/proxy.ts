@@ -1,19 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { jwtVerify } from "jose";
-
-const SESSION_COOKIE = "sp_admin_session";
-
-async function isValid(token: string | undefined) {
-  if (!token || !process.env.AUTH_SECRET) return false;
-  try {
-    await jwtVerify(token, new TextEncoder().encode(process.env.AUTH_SECRET), { algorithms: ["HS256"] });
-    return true;
-  } catch { return false; }
-}
+import { SESSION_COOKIE, verifySessionToken } from "@/lib/auth";
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const authed = await isValid(request.cookies.get(SESSION_COOKIE)?.value);
+  const authed = await verifySessionToken(request.cookies.get(SESSION_COOKIE)?.value);
   const isLogin = pathname === "/admin/login";
 
   if (pathname.startsWith("/api/admin") && !authed)

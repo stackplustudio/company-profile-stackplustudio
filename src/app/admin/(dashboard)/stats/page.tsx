@@ -36,7 +36,7 @@ export default async function StatsPage() {
                     {s.source === "YEARS_SINCE_FOUNDING" && <StatusBadge tone="blue">Auto</StatusBadge>}
                     {!s.published && <StatusBadge tone="gray">Hidden</StatusBadge>}
                   </p>
-                  <p className="truncate text-xs text-ink/60">
+                  <p className="truncate text-xs text-ink/80">
                     {formatStat(view)} · {s.unit || "no description"} · order {s.sortOrder}
                   </p>
                 </div>
@@ -45,7 +45,7 @@ export default async function StatsPage() {
                     href={`/admin/stats/edit/${s.id}`}
                     aria-label={`Edit ${s.label}`}
                     title="Edit"
-                    className="rounded-full p-2 text-ink/50 transition hover:bg-surface-alt hover:text-primary"
+                    className="rounded-full p-2 text-ink/80 transition hover:bg-surface-alt hover:text-primary"
                   >
                     <Pencil size={16} aria-hidden />
                   </Link>

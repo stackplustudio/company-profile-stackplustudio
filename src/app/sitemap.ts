@@ -24,7 +24,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...STATIC.map((s) => ({
       url: `${SITE.url}${s.path}`,
-      lastModified: new Date(),
       changeFrequency: s.changeFrequency,
       priority: s.priority,
     })),

@@ -2,7 +2,7 @@ import { Award, CalendarCheck, Code, Globe, Handshake, Rocket, Star, Users } fro
 import Reveal from "@/components/ui/Reveal";
 import CountUp from "@/components/ui/CountUp";
 import { getSiteStats } from "@/lib/queries";
-import { DEFAULT_STATS, resolveStat } from "@/lib/stats";
+import { resolveStat } from "@/lib/stats";
 import { cn } from "@/lib/utils";
 
 const ICONS = {
@@ -19,10 +19,10 @@ const ICONS = {
 /** Kartu ringkasan angka (diatur dari admin). Ditaruh di bagian bawah Why Us. */
 export default async function Stats() {
   const rows = await getSiteStats();
-  if (rows && rows.length === 0) return null;
+  if (rows.length === 0) return null;
 
   const now = new Date();
-  const stats = (rows ?? DEFAULT_STATS).map((s) => resolveStat(s, now));
+  const stats = rows.map((s) => resolveStat(s, now));
 
   return (
     <div aria-label="StackPlus in numbers" className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-6">
@@ -53,7 +53,7 @@ export default async function Stats() {
                   <CountUp to={stat.value} suffix={stat.suffix} decimals={stat.decimals} />
                 </p>
                 <p className={cn("mt-1.5 text-xs font-semibold leading-tight", active ? "text-white" : "text-ink-dark")}>{stat.label}</p>
-                {stat.unit && <p className={cn("text-[11px] leading-tight", active ? "text-white/75" : "text-ink/60")}>{stat.unit}</p>}
+                {stat.unit && <p className={cn("text-[11px] leading-tight", active ? "text-white" : "text-ink/80")}>{stat.unit}</p>}
               </div>
             </div>
           </Reveal>

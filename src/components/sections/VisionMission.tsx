@@ -10,7 +10,7 @@ export default function VisionMission() {
           
           {/* Header Text */}
           <div className="mb-10">
-            <p className="text-xs font-bold text-gray-400 tracking-widest uppercase mb-4">
+            <p className="text-xs font-bold text-gray-600 tracking-widest uppercase mb-4">
               › VISION & MISSION ‹
             </p>
             <h2 className="text-5xl md:text-6xl font-medium text-ink leading-[1.1] tracking-tight">
@@ -71,9 +71,8 @@ export default function VisionMission() {
            <Image 
              src="/images/area_diskusi3.jpeg" // Pastikan nama file ini sesuai dengan yang ada di folder public/images kamu
              alt="Tim layanan pelanggan StackPlus siap membantu"
-             fill
+             fill sizes="(min-width: 1024px) 50vw, 100vw"
              className="object-cover"
-             priority 
            />
         </div>
 

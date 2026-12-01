@@ -7,7 +7,7 @@ export default function WhoWeAre() {
       
       {/* Title Section */}
       <div className="text-center mb-16">
-        <p className="text-xs font-bold text-gray-400 tracking-widest uppercase mb-4">
+        <p className="text-xs font-bold text-gray-600 tracking-widest uppercase mb-4">
           › ABOUT US ‹
         </p>
         <h1 className="text-5xl md:text-6xl font-medium text-ink tracking-tight">
@@ -25,7 +25,7 @@ export default function WhoWeAre() {
           </h2>
           
           <div>
-            <p className="text-gray-500 text-sm md:text-base leading-relaxed mb-8">
+            <p className="text-gray-600 text-sm md:text-base leading-relaxed mb-8">
               &quot;We are a digital product agency, applying stack-based thinking to structure every project in layers, creating products that are functional, effective, and deliver real business value.&quot;
             </p>
             <Link 
@@ -47,7 +47,7 @@ export default function WhoWeAre() {
             <Image 
               src="/icons/Logo Text 1.png" 
               alt="StackPlus Logo" 
-              fill 
+              fill sizes="(min-width: 1024px) 450px, 80vw"
               className="object-contain" 
             />
           </div>

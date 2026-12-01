@@ -3,6 +3,9 @@ import { cookies } from "next/headers";
 import { SignJWT, jwtVerify } from "jose";
 import bcrypt from "bcryptjs";
 import { db } from "@/lib/db";
+import { cache } from "react";
+import { timingSafeEqual } from "node:crypto";
+import { passwordTag } from "@/lib/security";
 
 export const SESSION_COOKIE = "sp_admin_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 8; // 8 jam
@@ -16,7 +19,9 @@ function getSecret() {
 export type AdminSession = { adminId: string; email: string };
 
 export async function createSessionToken(session: AdminSession) {
-  return new SignJWT({ email: session.email })
+  const user = await db.adminUser.findUnique({ where: { id: session.adminId } });
+  if (!user || user.email !== session.email) throw new Error("UNAUTHORIZED");
+  return new SignJWT({ email: user.email, version: user.sessionVersion, passwordTag: passwordTag(user.passwordHash, process.env.AUTH_SECRET!) })
     .setProtectedHeader({ alg: "HS256" })
     .setSubject(session.adminId)
     .setIssuedAt()
@@ -28,8 +33,13 @@ export async function verifySessionToken(token: string | undefined): Promise<Adm
   if (!token) return null;
   try {
     const { payload } = await jwtVerify(token, getSecret(), { algorithms: ["HS256"] });
-    if (!payload.sub || typeof payload.email !== "string") return null;
-    return { adminId: payload.sub, email: payload.email };
+    if (!payload.sub || typeof payload.email !== "string" || !Number.isInteger(payload.version) || typeof payload.passwordTag !== "string") return null;
+    const user = await db.adminUser.findUnique({ where: { id: payload.sub } });
+    if (!user || user.email !== payload.email || user.sessionVersion !== payload.version) return null;
+    const expected = Buffer.from(passwordTag(user.passwordHash, process.env.AUTH_SECRET!));
+    const actual = Buffer.from(payload.passwordTag);
+    if (expected.length !== actual.length || !timingSafeEqual(expected, actual)) return null;
+    return { adminId: user.id, email: user.email };
   } catch {
     return null;
   }
@@ -49,8 +59,12 @@ export async function clearSessionCookie() {
   (await cookies()).delete(SESSION_COOKIE);
 }
 
-export async function getSession() {
+export const getSession = cache(async () => {
   return verifySessionToken((await cookies()).get(SESSION_COOKIE)?.value);
+});
+
+export async function revokeAdminSessions(adminId: string) {
+  await db.adminUser.update({ where: { id: adminId }, data: { sessionVersion: { increment: 1 } } });
 }
 
 /** Panggil di awal SETIAP Server Action / Route Handler admin. */
@@ -70,22 +84,3 @@ export async function verifyAdminCredentials(email: string, password: string) {
   if (!user || !ok) return null;
   return { adminId: user.id, email: user.email } satisfies AdminSession;
 }
-
-// Rate limit login (in-memory per instance; cukup menahan brute force dasar)
-const attempts = new Map<string, { count: number; resetAt: number }>();
-const MAX_ATTEMPTS = 5;
-const WINDOW_MS = 15 * 60 * 1000;
-
-export function checkLoginRateLimit(key: string) {
-  const now = Date.now();
-  const entry = attempts.get(key);
-  if (!entry || entry.resetAt < now) return { allowed: true };
-  return { allowed: entry.count < MAX_ATTEMPTS, retryAfterSec: Math.ceil((entry.resetAt - now) / 1000) };
-}
-export function recordFailedLogin(key: string) {
-  const now = Date.now();
-  const entry = attempts.get(key);
-  if (!entry || entry.resetAt < now) attempts.set(key, { count: 1, resetAt: now + WINDOW_MS });
-  else entry.count += 1;
-}
-export function clearFailedLogins(key: string) { attempts.delete(key); }

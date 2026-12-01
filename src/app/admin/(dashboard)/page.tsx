@@ -42,7 +42,7 @@ export default async function DashboardPage() {
               <Icon size={18} aria-hidden />
             </span>
             <p className="text-3xl font-bold text-ink-dark">{value}</p>
-            <p className="text-xs font-bold text-ink/60">{label}</p>
+            <p className="text-xs font-bold text-ink/80">{label}</p>
           </div>
         ))}
       </div>
@@ -67,7 +67,7 @@ export default async function DashboardPage() {
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-bold text-ink-dark">{p.title}</span>
-                    <span className="block text-xs text-ink/60">{portfolioCategoryLabel(p.category)} · {p.year}</span>
+                    <span className="block text-xs text-ink/80">{portfolioCategoryLabel(p.category)} · {p.year}</span>
                   </span>
                   <StatusBadge tone={p.published ? "green" : "gray"}>{p.published ? "Published" : "Draft"}</StatusBadge>
                 </Link>

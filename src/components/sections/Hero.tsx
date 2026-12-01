@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { FORMSUBMIT_ACTION } from "@/lib/site";
+import InquiryForm from "@/components/ui/InquiryForm";
 import { getLatestPortfolios } from "@/lib/queries";
 import { portfolioCategoryLabel } from "@/lib/categories";
 import HeroShowcase from "./HeroShowcase";
@@ -22,66 +22,23 @@ export default async function Hero() {
         <div className="max-w-xl z-10">
           <div className="flex items-center gap-2 mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
-            <p className="text-sm font-medium text-gray-500">
-              Trusted by founders
+            <p className="text-sm font-medium text-gray-600">
+              Design and development studio
             </p>
           </div>
 
-          <h1 className="text-5xl lg:text-7xl font-bold text-gray-900 leading-[1.1] mb-6 tracking-tight">
+          <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-gray-900 leading-[1.1] mb-6 tracking-tight">
             Build Digital <br />
             Products That <br />
             <span className="text-primary">Actually Work</span>
           </h1>
 
-          <p className="text-gray-500 mb-10 max-w-md text-base leading-relaxed">
-            Turning ideas into actionable digital solutions. Focus is on
-            creating meaningful and impactful products.
+          <p className="text-gray-600 mb-10 max-w-md text-base leading-relaxed">
+            Websites, mobile apps, AI chatbots and design for your next product. Work with one team to define the scope and build it.
           </p>
 
           {/* Input Form Email */}
-          <form
-            action={FORMSUBMIT_ACTION}
-            method="POST"
-            className="flex flex-col sm:flex-row items-stretch sm:items-center bg-white rounded-2xl sm:rounded-full p-2 shadow-lg shadow-gray-200/50 max-w-md border border-gray-100 gap-2 sm:gap-0"
-          >
-            <div className="flex items-center flex-1 px-2 py-2 sm:py-0">
-              <div className="pr-2 text-gray-400">
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                  <polyline points="22,6 12,13 2,6"></polyline>
-                </svg>
-              </div>
-              <input
-                type="email"
-                name="email"
-                required
-                aria-label="Your email address"
-                placeholder="Enter your email here"
-                className="flex-1 bg-transparent border-none focus:outline-none text-sm text-gray-700 w-full"
-              />
-            </div>
-            <input type="hidden" name="_captcha" value="false" />
-            <input
-              type="hidden"
-              name="_subject"
-              value="[New Lead] Email from StackPlus website hero"
-            />
-            <button
-              type="submit"
-              className="bg-primary text-white w-full sm:w-auto px-6 py-3 rounded-xl sm:rounded-full text-xs font-bold hover:bg-primary/90 transition-all whitespace-nowrap"
-            >
-              CONTACT US
-            </button>
-          </form>
+          <InquiryForm id="hero-enquiry" subject="[Project enquiry] Website hero" />
         </div>
 
         {/* Kanan: Portfolio Showcase */}

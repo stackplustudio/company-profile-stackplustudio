@@ -1,34 +1,38 @@
 import { NextResponse } from "next/server";
-import { put } from "@vercel/blob";
-import { imageSize } from "image-size";
+import { put, del } from "@vercel/blob";
 import { requireAdmin } from "@/lib/auth";
-
-// Server upload di Vercel dibatasi ±4.5 MB per request, jadi batas file 4 MB.
-const MAX_BYTES = 4 * 1024 * 1024;
-const ALLOWED: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
+import { isBlobUrl } from "@/lib/blob";
+import { db } from "@/lib/db";
+import { inspectUpload, MAX_UPLOAD_BYTES } from "@/lib/upload";
 
 export async function POST(request: Request) {
   try { await requireAdmin(); } catch { return NextResponse.json({ error: "Unauthorized" }, { status: 401 }); }
-
   const form = await request.formData().catch(() => null);
   const file = form?.get("file");
   if (!(file instanceof File)) return NextResponse.json({ error: "No file uploaded." }, { status: 400 });
-
-  const ext = ALLOWED[file.type];
-  if (!ext) return NextResponse.json({ error: "Only JPG, PNG or WebP images are allowed." }, { status: 400 });
-  if (file.size > MAX_BYTES) return NextResponse.json({ error: "Image is larger than 4 MB." }, { status: 400 });
-
-  const buffer = new Uint8Array(await file.arrayBuffer());
-  let width = 0, height = 0;
+  if (file.size > MAX_UPLOAD_BYTES) return NextResponse.json({ error: "Image is larger than 4 MB." }, { status: 400 });
+  let image;
+  try { image = inspectUpload(new Uint8Array(await file.arrayBuffer()), file.type); }
+  catch (error) { return NextResponse.json({ error: error instanceof Error ? error.message : "Invalid image." }, { status: 400 }); }
   try {
-    const dim = imageSize(buffer);
-    width = dim.width ?? 0; height = dim.height ?? 0;
+    const blob = await put(`portfolio/uploads/project.${image.extension}`, file, { access: "public", addRandomSuffix: true, contentType: file.type });
+    return NextResponse.json({ url: blob.url, width: image.width, height: image.height });
   } catch {
-    return NextResponse.json({ error: "File is not a valid image." }, { status: 400 });
+    return NextResponse.json({ error: "Image storage is temporarily unavailable. Please retry." }, { status: 503 });
   }
-  if (!width || !height || width <= height)
-    return NextResponse.json({ error: "Image must be landscape (wider than tall)." }, { status: 400 });
+}
 
-  const blob = await put(`portfolio/project.${ext}`, file, { access: "public", addRandomSuffix: true, contentType: file.type });
-  return NextResponse.json({ url: blob.url, width, height });
+export async function DELETE(request: Request) {
+  try { await requireAdmin(); } catch { return NextResponse.json({ error: "Unauthorized" }, { status: 401 }); }
+  const body = await request.json().catch(() => null);
+  if (!body || !Array.isArray(body.urls) || body.urls.length > 4 || !body.urls.every((url: unknown) => typeof url === "string" && isBlobUrl(url) && new URL(url).pathname.startsWith("/portfolio/uploads/"))) return NextResponse.json({ error: "Invalid upload URLs." }, { status: 400 });
+  try {
+    const references = await db.portfolio.findMany({ where: { images: { hasSome: body.urls } }, select: { images: true } });
+    const linked = new Set(references.flatMap((p) => p.images));
+    const unused = (body.urls as string[]).filter((url) => !linked.has(url));
+    if (unused.length) await del(unused);
+    return NextResponse.json({ deleted: unused.length });
+  } catch {
+    return NextResponse.json({ error: "Could not clean up uploads." }, { status: 503 });
+  }
 }

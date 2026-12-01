@@ -16,14 +16,14 @@ export default async function Portfolio() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-14 flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="mb-4 text-xs font-bold uppercase tracking-widest text-gray-400">› PORTFOLIO ‹</p>
+            <p className="mb-4 text-xs font-bold uppercase tracking-widest text-gray-600">› PORTFOLIO ‹</p>
             <h2 className="text-4xl font-bold leading-tight text-gray-900 md:text-5xl">
               Our Digital <br className="hidden md:block" />
               <span className="text-primary">Creations</span>
             </h2>
           </div>
           <div className="flex max-w-sm flex-col items-start text-left">
-            <p className="mb-6 text-sm leading-relaxed text-gray-500">
+            <p className="mb-6 text-sm leading-relaxed text-gray-600">
               A glimpse into the digital solutions we have crafted for forward-thinking brands. We don&apos;t just build products, we build solutions.
             </p>
             <Link href="/portfolio" className={buttonStyles("secondary", "md")}>
@@ -33,7 +33,7 @@ export default async function Portfolio() {
         </div>
 
         {projects.length === 0 && (
-          <div className="rounded-[16px] border border-line bg-surface py-20 text-center text-ink/60">New projects are coming soon.</div>
+          <div className="rounded-[16px] border border-line bg-surface py-20 text-center text-ink/80">New projects are coming soon.</div>
         )}
 
         {projects.length > 0 && projects.length < MARQUEE_MIN && (

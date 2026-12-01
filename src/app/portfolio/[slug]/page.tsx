@@ -4,10 +4,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check, ChevronRight, ExternalLink, MessageCircle } from "lucide-react";
 import ProjectCard from "@/components/portfolio/ProjectCard";
-import { getPortfolioBySlug, getPublishedPortfolios } from "@/lib/queries";
+import { getPortfolioBySlug, getRelatedPortfolios } from "@/lib/queries";
 import { portfolioCategoryLabel } from "@/lib/categories";
 import { getProjectWhatsAppLink } from "@/lib/whatsapp";
 import { SITE } from "@/lib/site";
+import { serializeJsonLd } from "@/lib/security";
+import { SOCIAL_IMAGE } from "@/lib/metadata";
 import { buttonStyles } from "@/components/ui/Button";
 
 export const revalidate = 60;
@@ -23,12 +25,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${project.title} – ${category} Case Study`,
     description: project.summary,
     alternates: { canonical: `/portfolio/${project.slug}` },
+    twitter: { card: "summary_large_image", title: `${project.title} | ${SITE.name}`, description: project.summary, images: [project.images[0] ?? SOCIAL_IMAGE] },
     openGraph: {
       title: `${project.title} | ${SITE.name}`,
       description: project.summary,
       url: `/portfolio/${project.slug}`,
       type: "article",
-      images: project.images[0] ? [{ url: project.images[0], alt: project.title }] : undefined,
+      images: [{ url: project.images[0] ?? SOCIAL_IMAGE, alt: project.title }],
     },
   };
 }
@@ -47,8 +50,7 @@ export default async function ProjectPage({ params }: Props) {
   const project = await getPortfolioBySlug(slug);
   if (!project) notFound();
 
-  const sameCategory = (await getPublishedPortfolios(project.category as never)).filter((p) => p.id !== project.id);
-  const related = sameCategory.slice(0, 3);
+  const related = await getRelatedPortfolios(project.category, project.id);
   const [hero, ...gallery] = project.images;
   const categoryLabel = portfolioCategoryLabel(project.category);
 
@@ -77,11 +79,11 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
 
       <article className="bg-background py-12 md:py-16">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-1 text-xs font-semibold text-ink/60">
+          <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-1 text-xs font-semibold text-ink/80">
             <Link href="/" className="hover:text-primary">Home</Link>
             <ChevronRight size={12} aria-hidden />
             <Link href="/portfolio" className="hover:text-primary">Portfolio</Link>
@@ -98,8 +100,8 @@ export default async function ProjectPage({ params }: Props) {
           <header className="mb-12">
             <div className="mb-4 flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider">
               <span className="rounded-full bg-primary px-3 py-1 text-white">{categoryLabel}</span>
-              <span className="text-ink/60">{project.year}</span>
-              {project.role && <span className="text-ink/60">· {project.role}</span>}
+              <span className="text-ink/80">{project.year}</span>
+              {project.role && <span className="text-ink/80">· {project.role}</span>}
             </div>
             <h1 className="mb-4 text-4xl font-bold tracking-tight text-ink-dark md:text-5xl">{project.title}</h1>
             <p className="max-w-3xl text-lg leading-relaxed text-ink/80">{project.summary}</p>
@@ -161,7 +163,7 @@ export default async function ProjectPage({ params }: Props) {
 
           <div className="rounded-[16px] border border-line bg-surface-alt p-8 text-center">
             <h2 className="mb-2 text-2xl font-bold text-ink-dark">Want something like this?</h2>
-            <p className="mb-6 text-ink/70">Tell us about your project and we will reply within one business day.</p>
+            <p className="mb-6 text-ink/80">Tell us about your project and we will reply within one business day.</p>
             <a href={getProjectWhatsAppLink(project.title)} target="_blank" rel="noopener noreferrer" className={buttonStyles("primary", "lg")}>
               <MessageCircle size={16} aria-hidden /> Chat on WhatsApp
             </a>

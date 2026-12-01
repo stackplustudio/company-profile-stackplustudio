@@ -37,6 +37,7 @@ export default function PortfolioForm({ id, initial }: { id?: string; initial?: 
   const [error, setError] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string[]>>({});
   const [pending, startTransition] = useTransition();
+  const [uploading, setUploading] = useState(false);
 
   const set = <K extends keyof PortfolioInput>(key: K, value: PortfolioInput[K]) =>
     setValues((prev) => ({ ...prev, [key]: value }));
@@ -44,9 +45,11 @@ export default function PortfolioForm({ id, initial }: { id?: string; initial?: 
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (uploading || pending) return;
     setError(null);
     setErrors({});
     startTransition(async () => {
+      try {
       const res = await savePortfolio(id ?? null, values);
       if (res.ok) {
         router.push("/admin/portfolios");
@@ -54,6 +57,9 @@ export default function PortfolioForm({ id, initial }: { id?: string; initial?: 
       } else {
         setError(res.error);
         setErrors(res.fieldErrors ?? {});
+      }
+      } catch {
+        setError("Your changes could not be saved. Check your connection or sign in again, then retry.");
       }
     });
   }
@@ -74,7 +80,7 @@ export default function PortfolioForm({ id, initial }: { id?: string; initial?: 
                 <Field label="Your role" htmlFor="role" error={err("role")} hint="e.g. Full-stack development">
                   <TextInput id="role" value={values.role ?? ""} onChange={(e) => set("role", e.target.value)} />
                 </Field>
-                <Field label="Key result (one line)" htmlFor="metric" error={err("metric")} hint="e.g. +45% online enquiries">
+                <Field label="Key result (one line)" htmlFor="metric" error={err("metric")} hint="Only enter a measurable result if you have evidence for it.">
                   <TextInput id="metric" value={values.metric ?? ""} onChange={(e) => set("metric", e.target.value)} />
                 </Field>
               </div>
@@ -85,7 +91,7 @@ export default function PortfolioForm({ id, initial }: { id?: string; initial?: 
           </Card>
 
           <Card title="Images" description={`Up to ${MAX_PORTFOLIO_IMAGES} landscape images. The first one is the card preview; the rest appear in the case study gallery.`}>
-            <ImageUploader value={values.images} onChange={(urls) => set("images", urls)} max={MAX_PORTFOLIO_IMAGES} error={err("images")} />
+            <ImageUploader value={values.images} onChange={(urls) => set("images", urls)} onBusyChange={setUploading} max={MAX_PORTFOLIO_IMAGES} error={err("images")} />
           </Card>
 
           <Card title="Case study" description="Shown on the project detail page. Leave blank to hide a section.">
@@ -141,12 +147,12 @@ export default function PortfolioForm({ id, initial }: { id?: string; initial?: 
         </aside>
       </div>
 
-      <div className="sticky bottom-0 z-10 -mx-4 mt-8 flex items-center justify-between gap-4 border-t border-line bg-background/95 px-4 py-4 backdrop-blur sm:-mx-8 sm:px-8">
-        <p role="alert" className="min-w-0 truncate text-sm font-medium text-red-600">{error}</p>
+      <div className="sticky bottom-0 z-10 -mx-4 mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line bg-background px-4 py-4 sm:-mx-8 sm:px-8">
+        <p role="alert" className="min-w-0 basis-full break-words text-sm font-medium text-red-600 empty:hidden">{error}</p>
         <div className="flex flex-shrink-0 items-center gap-3">
           <Link href="/admin/portfolios" className={buttonStyles("outline", "md")}>Cancel</Link>
-          <button type="submit" disabled={pending} className={buttonStyles("primary", "md")}>
-            {pending ? "Saving…" : id ? "Save changes" : "Create project"}
+          <button type="submit" disabled={pending || uploading} className={buttonStyles("primary", "md")}>
+            {uploading ? "Uploading images…" : pending ? "Saving…" : id ? "Save changes" : "Create project"}
           </button>
         </div>
       </div>

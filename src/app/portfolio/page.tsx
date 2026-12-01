@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import CTA from "@/components/sections/CTA";
 import CategoryFilter from "@/components/portfolio/CategoryFilter";
@@ -10,12 +10,7 @@ export const revalidate = 60;
 
 type Props = { searchParams: Promise<{ cat?: string | string[] }> };
 
-export const metadata: Metadata = {
-  title: "Portfolio – Web, App, AI Chatbot & UI/UX Projects",
-  description:
-    "Explore projects by StackPlus Studio: custom websites, mobile apps, AI chatbots, UI/UX design and branding built for growing businesses.",
-  alternates: { canonical: "/portfolio" },
-};
+export const metadata = pageMetadata("Portfolio: websites, apps and design", "View StackPlus Studio projects, product previews and case studies. Filter by website, app, AI chatbot, UI/UX or branding work.", "/portfolio");
 
 export default async function PortfolioPage({ searchParams }: Props) {
   const raw = (await searchParams).cat;
@@ -28,11 +23,11 @@ export default async function PortfolioPage({ searchParams }: Props) {
       <section className="bg-surface-alt py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <header className="mb-12 text-center">
-            <p className="mb-4 text-xs font-bold uppercase tracking-widest text-ink/50">› Portfolio ‹</p>
+            <p className="mb-4 text-xs font-bold uppercase tracking-widest text-ink/80">› Portfolio ‹</p>
             <h1 className="mb-6 text-5xl font-bold tracking-tight text-ink-dark md:text-6xl">
               All <span className="text-primary">Projects</span>
             </h1>
-            <p className="mx-auto mb-10 max-w-2xl text-ink/70">
+            <p className="mx-auto mb-10 max-w-2xl text-ink/80">
               Websites, apps, AI chatbots and designs we have shipped for forward-thinking brands. Pick a category or open a case study.
             </p>
             <CategoryFilter active={category} />
@@ -40,7 +35,7 @@ export default async function PortfolioPage({ searchParams }: Props) {
 
           {projects.length === 0 ? (
             <div className="rounded-[16px] border border-line bg-surface py-20 text-center">
-              <p className="text-ink/60">
+              <p className="text-ink/80">
                 {category ? `No ${portfolioCategoryLabel(category)} projects yet.` : "No projects yet."}
               </p>
               {category && (

@@ -45,6 +45,7 @@ export default function ServiceForm({ id, initial }: { id?: string; initial?: Se
     setError(null);
     setErrors({});
     startTransition(async () => {
+      try {
       const res = await saveService(id ?? null, values);
       if (res.ok) {
         router.push("/admin/services");
@@ -52,6 +53,9 @@ export default function ServiceForm({ id, initial }: { id?: string; initial?: Se
       } else {
         setError(res.error);
         setErrors(res.fieldErrors ?? {});
+      }
+      } catch {
+        setError("Your changes could not be saved. Check your connection or sign in again, then retry.");
       }
     });
   }
@@ -115,8 +119,8 @@ export default function ServiceForm({ id, initial }: { id?: string; initial?: Se
         </aside>
       </div>
 
-      <div className="sticky bottom-0 z-10 -mx-4 mt-8 flex items-center justify-between gap-4 border-t border-line bg-background/95 px-4 py-4 backdrop-blur sm:-mx-8 sm:px-8">
-        <p role="alert" className="min-w-0 truncate text-sm font-medium text-red-600">{error}</p>
+      <div className="sticky bottom-0 z-10 -mx-4 mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line bg-background px-4 py-4 sm:-mx-8 sm:px-8">
+        <p role="alert" className="min-w-0 basis-full break-words text-sm font-medium text-red-600 empty:hidden">{error}</p>
         <div className="flex flex-shrink-0 items-center gap-3">
           <Link href="/admin/services" className={buttonStyles("outline", "md")}>Cancel</Link>
           <button type="submit" disabled={pending} className={buttonStyles("primary", "md")}>
