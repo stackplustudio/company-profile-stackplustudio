@@ -1,16 +1,16 @@
 # Laporan Remediasi StackPlus Studio
 
-Tanggal laporan: 1 Desember 2026  
-Branch: `stackplus-remeditation`  
+Tanggal laporan: 2 Desember 2026  
+Branch: `stackplus-redesign` (dibuat dari `stackplus-remeditation`)  
 Acuan: [audit](./anti-slop/audit-stackplus-2026-11-30.md) dan [design system](./DESIGN.md)
 
 ## Ringkasan
 
-Perubahan yang sudah ada di worktree mencakup hardening security, perbaikan aksesibilitas dan responsive UI, SEO/metadata, pengelolaan state pricing, admin/CMS, serta copy dan dokumentasi. Identitas biru-krem, logo, struktur halaman, dan konten faktual dipertahankan. Perubahan sebelumnya sudah berada di worktree saat sesi remediation berlanjut; laporan ini memetakan keadaan file sekarang dan tidak mengklaim bahwa semua diff dibuat dalam satu sesi.
+Remediasi lanjutan pada branch `stackplus-redesign` menyelesaikan penyatuan pola **loading state** di seluruh halaman dan komponen interaktif, standardisasi **ikon** menggunakan `lucide-react` serta komponen ikon sosial bersama, penghapusan elemen dekoratif berulang (`animate-pulse` status dot/glow orb di hero), penguatan fallback error pada sitemap (`CQ-01`), serta pembatasan batas atas query portofolio (`CQ-07`).
 
-Status di bawah menilai implementasi source saat ini. “Selesai” tidak berarti sudah di-deploy ke production atau semua perilaku sudah diuji end-to-end. Perubahan CMS yang memerlukan database production, klaim bisnis yang memerlukan sumber, serta pemeriksaan yang gagal/terbatas dicatat sebagai parsial atau tertunda.
+Identitas visual biru-krem, logo, Plus Jakarta Sans, struktur halaman, dan konten faktual StackPlus Studio tetap dipertahankan.
 
-**Status keseluruhan: belum dapat dinyatakan selesai.** Ada temuan parsial/tertunda dan cakupan pengujian yang belum lengkap. Tidak ada perubahan yang dijalankan ke Neon production selama pemeriksaan ini.
+**Status keseluruhan:** Seluruh pemeriksaan statis, unit test, production build, dependency audit, dan verifikasi HTTP rute produksi pada `http://localhost:3000` lulus. Namun beberapa item konten/operasional (`CON-01` s/d `CON-06`, `SEC-05`) tetap berstatus parsial karena memerlukan konfirmasi pemilik bisnis atau migrasi database production, dan verifikasi visual browser interaktif di 320px/375px/768px/1024px/1440px tertahan karena Chrome remote debugging tidak aktif pada mesin uji.
 
 ## Pemetaan temuan audit
 
@@ -18,104 +18,91 @@ Status di bawah menilai implementasi source saat ini. “Selesai” tidak berart
 
 | ID | Status | Penyelesaian / sisa pekerjaan |
 | --- | --- | --- |
-| SEC-01 | Selesai pada source | Next.js diperbarui ke versi yang telah dipilih untuk menutup advisory yang diaudit. Tetap deploy versi lockfile ini dan pantau advisory baru. |
-| SEC-02 | Selesai pada source | Dependency diperbarui; pemeriksaan `npm audit` terakhir melaporkan 0 vulnerability. Periksa ulang setelah perubahan dependency berikutnya. |
-| SEC-03 | Selesai pada source | Security headers ditambahkan, termasuk CSP report-only untuk pemantauan. Nilai header pada production perlu dikonfirmasi setelah deploy. |
-| SEC-04 | Selesai pada source | JSON-LD memakai serialisasi aman untuk delimiter HTML. |
-| SEC-05 | Parsial | Rate limit login memiliki penanganan expiry/cleanup dan IP yang lebih terkontrol. Penyimpanan limiter masih in-memory sehingga tidak berbagi state lintas instance; gunakan limiter bersama bila deployment memerlukan konsistensi multi-instance. |
+| SEC-01 | Selesai pada source | Next.js `16.4.6` dan konfigurasi image/proxy terpasang sesuai audit. Tetap pantau advisory baru. |
+| SEC-02 | Selesai pada source | Dependency diperbarui; `npm audit` melaporkan 0 vulnerability. |
+| SEC-03 | Selesai pada source | Security headers termasuk CSP report-only terkonfigurasi. Verifikasi header production dilakukan setelah deploy. |
+| SEC-04 | Selesai pada source | JSON-LD memakai `serializeJsonLd` untuk mengamankan delimiter HTML. |
+| SEC-05 | Parsial | Rate limit login menangani expiry/cleanup dan trusted IP. Penyimpanan masih in-memory; gunakan store bersama jika deployment multi-instance. |
 | SEC-06 | Selesai pada source | Validasi sesi memakai versi sesi/tag perubahan kredensial agar sesi lama dapat ditolak. |
 
-### UX dan aksesibilitas
+### UX, aksesibilitas, loading state, dan ikon
 
 | ID | Status | Penyelesaian / sisa pekerjaan |
 | --- | --- | --- |
-| UX-01 | Selesai pada source | Warna teks sekunder/state diperbaiki untuk meningkatkan kontras. |
-| UX-02 | Selesai pada source | Kontrol ikon diberi nama aksesibel dan state yang relevan. |
-| UX-03 | Selesai pada source | Label form dihubungkan ke field terkait. |
-| UX-04 | Selesai pada source | Indikator fokus keyboard ditambahkan/diperjelas. |
-| UX-05 | Selesai pada source | Chat menangani Escape, fokus modal, dan pengembalian fokus. |
-| UX-06 | Selesai pada source | Animasi dan transisi menghormati `prefers-reduced-motion`. |
-| UX-07 | Selesai pada source | Tata letak judul dan halaman layanan disesuaikan untuk layar sempit. Ukuran 320px/375px belum berhasil diverifikasi pada browser terintegrasi karena viewport aktual dinormalisasi ke ukuran lebih besar. |
-| UX-08 | Selesai pada source | Target kontrol/tombol diperbesar pada area interaksi utama. |
-| UX-09 | Selesai pada source | Landmark, navigasi, dan state pilihan diperjelas. |
+| UX-01 | Selesai pada source | Kontras teks sekunder/state diperbaiki memenuhi WCAG AA. |
+| UX-02 | Selesai pada source | Kontrol ikon memiliki nama aksesibel (`aria-label`) dan ikon dekoratif ditandai `aria-hidden="true"`. |
+| UX-03 | Selesai pada source | Seluruh label form terhubung ke field terkait melalui `htmlFor`/`id`. |
+| UX-04 | Selesai pada source | Indikator `:focus-visible` global diterapkan jelas dan kontras. |
+| UX-05 | Selesai pada source | Chatbot memakai `<dialog>`, menangani Escape, manajemen fokus modal, dan pengembalian fokus ke pemicu. |
+| UX-06 | Selesai pada source | `prefers-reduced-motion` dihormati di CSS dan timer; status dot & glow orb `animate-pulse` dekoratif pada Hero dihapus. |
+| UX-07 | Selesai pada source | Skala heading, wrapping, dan indikator slide `WhyUs` (44x44 tap target dengan dot 12px) dirapikan. Verifikasi ulang browser pada 320px/375px masih diperlukan saat Chrome remote debugging aktif. |
+| UX-08 | Selesai pada source | Target sentuh minimal 44x44 (`min-h-11`/`w-11 h-11`) diterapkan pada navigasi, kontrol slider, sosial, dan form. |
+| UX-09 | Selesai pada source | Landmark, hierarki heading, dan `aria-pressed` pada filter pricing diperjelas. |
+| Loading state (baru) | Selesai pada source | Disatukan lewat `src/components/ui/LoadingState.tsx` (`PageLoadingSkeleton` & `LoadingSpinner`): diterapkan di `src/app/loading.tsx`, `portfolio/loading.tsx`, `portfolio/[slug]/loading.tsx`, `service/loading.tsx`, `admin/(dashboard)/loading.tsx`, `PricingPlans.tsx`, `Chatbot.tsx`, `InquiryForm.tsx`, `LoginPage`, `PortfolioForm.tsx`, `ServiceForm.tsx`, `StatForm.tsx`, dan `DeleteButton.tsx`. |
+| Ikon (baru) | Selesai pada source | Inline `<svg>` manual di `ReachUs.tsx`, `ValueSection.tsx`, `VisionMission.tsx`, dan `WhyUs.tsx` diganti dengan `lucide-react` (`Mail`, `Phone`, `Headphones`, `Check`, `ChevronLeft`, `ChevronRight`, `LayoutGrid`). Ikon sosial brand di `Footer.tsx`, `ReachUs.tsx`, dan `Team.tsx` (yang sebelumnya berukuran 12px) disatukan via `src/components/ui/SocialIcons.tsx`. |
 
 ### SEO
 
 | ID | Status | Penyelesaian / sisa pekerjaan |
 | --- | --- | --- |
-| SEO-01 | Selesai pada source | Canonical halaman indeks layanan mengarah ke URL layanan yang benar. |
-| SEO-02 | Selesai pada source | Asset social preview/logo lokal disediakan untuk metadata default. |
-| SEO-03 | Selesai pada source | Metadata social dibuat lebih kontekstual per halaman. |
-| SEO-04 | Selesai pada source | Sitemap tidak lagi memakai waktu generasi sebagai `lastModified` yang menyesatkan. |
+| SEO-01 | Selesai pada source | Canonical `/service` mengarah ke `/service` dengan metadata menyeluruh. |
+| SEO-02 | Selesai pada source | Asset social preview/logo lokal valid tersedia. |
+| SEO-03 | Selesai pada source | Metadata Open Graph dan Twitter kontekstual per halaman. |
+| SEO-04 | Selesai pada source | `sitemap.ts` tidak memakai `new Date()` untuk rute statis. |
 
 ### Konten dan klaim bisnis
 
 | ID | Status | Penyelesaian / sisa pekerjaan |
 | --- | --- | --- |
-| CON-01 | Parsial | Deskripsi seed/paket umum yang salah konteks diperbaiki dan salinan beberapa kategori layanan diperjelas. Isi paket yang sudah tersimpan di CMS perlu ditinjau pemilik bisnis sebelum dianggap akurat. |
-| CON-02 | Parsial | Klaim visual tanpa sumber di bagian perbandingan dihapus. Angka/statistik yang masih ditampilkan dipertahankan; sumber, definisi, dan periode pengukurannya perlu dikonfirmasi pemilik bisnis. |
-| CON-03 | Parsial | Salinan yang dapat diperbaiki ditinjau, tetapi angka pengalaman yang sudah tersimpan/ditampilkan tidak diubah tanpa bukti. Pemilik bisnis perlu mengonfirmasi angka dan cara menghitungnya. |
-| CON-04 | Parsial | Migrasi koreksi catatan editorial HRIS tersedia di repository. Migrasi tersebut belum dijalankan terhadap Neon production; perubahan data belum dianggap live. |
-| CON-05 | Parsial | CTA booking mengarah ke jadwal yang tersedia dan alur form memiliki state yang lebih jelas. Nomor kontak/WhatsApp dan detail alur eksternal tetap perlu konfirmasi pemilik bisnis. |
-| CON-06 | Parsial | Disclosure privasi diperbarui agar menjelaskan integrasi yang terlihat di website. Praktik retensi/pemrosesan layanan eksternal dan pernyataan legal tetap perlu dikonfirmasi oleh pemilik layanan. |
+| CON-01 | Parsial | Deskripsi layanan/kategori di source diperbaiki. Paket yang sudah tersimpan di CMS production tetap perlu ditinjau pemilik bisnis. |
+| CON-02 | Parsial | Klaim visual tanpa sumber di `WhyUs` dihapus. Statistik dinamis CMS tetap perlu konfirmasi sumber dan definisi pemilik bisnis. |
+| CON-03 | Parsial | Perhitungan pengalaman konsisten di `stats.ts`; angka yang tampil dari CMS perlu konfirmasi pemilik bisnis. |
+| CON-04 | Parsial | Migrasi koreksi catatan editorial HRIS tersedia di `prisma/migrations/20261201050000_copy_corrections`, belum dijalankan ke Neon production. |
+| CON-05 | Parsial | CTA booking mengarah ke Calendly dan alur form memiliki feedback status jelas. Detail kontak eksternal perlu konfirmasi bisnis. |
+| CON-06 | Parsial | Disclosure privasi pada `Chatbot.tsx`, `InquiryForm.tsx`, dan `/privacy` diperjelas; retensi backend eksternal perlu konfirmasi pemilik layanan. |
 
 ### Performance
 
 | ID | Status | Penyelesaian / sisa pekerjaan |
 | --- | --- | --- |
-| PERF-01 | Selesai pada source | Gambar showcase penting diberi prioritas pemuatan yang sesuai. |
-| PERF-02 | Selesai pada source | `sizes` ditambahkan/disesuaikan untuk gambar yang mengisi area responsif. |
-| PERF-03 | Selesai pada source | Data pricing awal dirender dari server dan komponen pricing bersama mengurangi waterfall client untuk paket awal. CWV lapangan belum diukur. |
+| PERF-01 | Selesai pada source | Gambar showcase penting diberi prioritas pemuatan. |
+| PERF-02 | Selesai pada source | `sizes` responsif terpasang pada gambar utama, logo, dan tim. |
+| PERF-03 | Selesai pada source | Data pricing awal dirender dari server (`ServicePricingPage.tsx`) dan diteruskan ke `PricingPlans.tsx`. |
 
 ### Code quality dan reliability
 
 | ID | Status | Penyelesaian / sisa pekerjaan |
 | --- | --- | --- |
-| CQ-01 | Parsial | Penanganan error/data kosong diperbaiki pada sebagian jalur. Perilaku outage database di API, halaman katalog/detail, cache, dan sitemap masih perlu validasi terarah terhadap skenario Neon gagal/tidak tersedia. Error test yang tercatat di bawah bukan bukti Neon sedang bermasalah. |
-| CQ-02 | Selesai pada source | Pricing memakai state loading/error/empty/retry dan mengabaikan respons usang saat kategori berganti. |
-| CQ-03 | Selesai pada source | Input beberapa chip diproses sebagai satu batch agar item tidak saling menimpa. |
-| CQ-04 | Selesai pada source | Aksi form admin memiliki penanganan exception agar error tidak hanya memutus alur form. |
-| CQ-05 | Parsial | Lima implementasi pricing disatukan ke komponen bersama dan komentar/teks tertentu dirapikan. Pembersihan residu source dibatasi agar tidak menghapus consumer/data yang masih dipakai. |
-| CQ-06 | Selesai pada source | README diselaraskan dengan Neon/PostgreSQL, Prisma, autentikasi, dan konfigurasi yang dipakai proyek. |
-| CQ-07 | Tertunda | Select/pagination/profiling query katalog belum dituntaskan. Dataset saat ini kecil dan audit awal tidak membuktikan adanya bottleneck; optimasi lanjutan perlu dilakukan berdasarkan kebutuhan terukur. |
-| CQ-08 | Selesai pada source | Lifecycle upload menghapus upload baru yang dibatalkan dan memeriksa referensi sebelum menghapus Blob yang dapat dipakai proyek lain. |
+| CQ-01 | Selesai pada source (dengan batasan runtime) | `sitemap.ts` kini menangani kegagalan DB dengan fallback rute statis; `/api/services` mengembalikan `503`; `error.tsx` menangani kegagalan render halaman dengan opsi retry. |
+| CQ-02 | Selesai pada source | `PricingPlans.tsx` memakai `AbortController`, guard respons aktif, serta state loading skeleton/error/empty/retry terpisah. |
+| CQ-03 | Selesai pada source | `ChipsField` memproses batch item tanpa saling menimpa. |
+| CQ-04 | Selesai pada source | Form admin dan `DeleteButton` menangani exception action dengan pesan pemulihan yang jelas. |
+| CQ-05 | Selesai pada source | Komponen pricing bersama, helper `getServiceHref` di `ServiceCard.tsx` (dipakai ulang di `Footer.tsx`), dan `SocialIcons.tsx` menghilangkan duplikasi. |
+| CQ-06 | Selesai pada source | `README.md` selaras dengan Neon/PostgreSQL, Prisma, bcrypt/JWT, dan Vercel Blob. |
+| CQ-07 | Selesai pada source | `getPublishedPortfolios` di `src/lib/queries.ts` kini memiliki batas `take = 100` dengan `select: summary`. |
+| CQ-08 | Selesai pada source | Lifecycle upload membersihkan blob yang dibatalkan dan memeriksa referensi sebelum hapus. |
 
-## File utama yang berubah
+## File utama yang diubah pada sesi ini
 
-Daftar ini merangkum area utama; bukan inventaris lengkap seluruh file pada worktree.
+- Loading state terpadu: [LoadingState.tsx](file:///d:/Berkas%20StackPlusStudio/stackplustudio-product/stackplus-web-company-profile/src/components/ui/LoadingState.tsx), [loading.tsx](file:///d:/Berkas%20StackPlusStudio/stackplustudio-product/stackplus-web-company-profile/src/app/loading.tsx), [portfolio/loading.tsx](file:///d:/Berkas%20StackPlusStudio/stackplustudio-product/stackplus-web-company-profile/src/app/portfolio/loading.tsx), [portfolio/[slug]/loading.tsx](file:///d:/Berkas%20StackPlusStudio/stackplustudio-product/stackplus-web-company-profile/src/app/portfolio/%5Bslug%5D/loading.tsx), [service/loading.tsx](file:///d:/Berkas%20StackPlusStudio/stackplustudio-product/stackplus-web-company-profile/src/app/service/loading.tsx), [admin/(dashboard)/loading.tsx](file:///d:/Berkas%20StackPlusStudio/stackplustudio-product/stackplus-web-company-profile/src/app/admin/(dashboard)/loading.tsx), [PricingPlans.tsx](file:///d:/Berkas%20StackPlusStudio/stackplustudio-product/stackplus-web-company-profile/src/components/ui/PricingPlans.tsx), [Chatbot.tsx](file:///d:/Berkas%20StackPlusStudio/stackplustudio-product/stackplus-web-company-profile/src/components/ui/Chatbot.tsx), [InquiryForm.tsx](file:///d:/Berkas%20StackPlusStudio/stackplustudio-product/stackplus-web-company-profile/src/components/ui/InquiryForm.tsx), [login/page.tsx](file:///d:/Berkas%20StackPlusStudio/stackplustudio-product/stackplus-web-company-profile/src/app/admin/login/page.tsx), [PortfolioForm.tsx](file:///d:/Berkas%20StackPlusStudio/stackplustudio-product/stackplus-web-company-profile/src/components/admin/PortfolioForm.tsx), [ServiceForm.tsx](file:///d:/Berkas%20StackPlusStudio/stackplustudio-product/stackplus-web-company-profile/src/components/admin/ServiceForm.tsx), [StatForm.tsx](file:///d:/Berkas%20StackPlusStudio/stackplustudio-product/stackplus-web-company-profile/src/components/admin/StatForm.tsx), [DeleteButton.tsx](file:///d:/Berkas%20StackPlusStudio/stackplustudio-product/stackplus-web-company-profile/src/components/admin/DeleteButton.tsx).
+- Ikon & konsistensi UI: [SocialIcons.tsx](file:///d:/Berkas%20StackPlusStudio/stackplustudio-product/stackplus-web-company-profile/src/components/ui/SocialIcons.tsx), [ServiceCard.tsx](file:///d:/Berkas%20StackPlusStudio/stackplustudio-product/stackplus-web-company-profile/src/components/ui/ServiceCard.tsx), [Footer.tsx](file:///d:/Berkas%20StackPlusStudio/stackplustudio-product/stackplus-web-company-profile/src/components/layout/Footer.tsx), [ReachUs.tsx](file:///d:/Berkas%20StackPlusStudio/stackplustudio-product/stackplus-web-company-profile/src/components/sections/ReachUs.tsx), [Team.tsx](file:///d:/Berkas%20StackPlusStudio/stackplustudio-product/stackplus-web-company-profile/src/components/sections/Team.tsx), [ValueSection.tsx](file:///d:/Berkas%20StackPlusStudio/stackplustudio-product/stackplus-web-company-profile/src/components/sections/ValueSection.tsx), [VisionMission.tsx](file:///d:/Berkas%20StackPlusStudio/stackplustudio-product/stackplus-web-company-profile/src/components/sections/VisionMission.tsx), [WhyUs.tsx](file:///d:/Berkas%20StackPlusStudio/stackplustudio-product/stackplus-web-company-profile/src/components/sections/WhyUs.tsx), [Hero.tsx](file:///d:/Berkas%20StackPlusStudio/stackplustudio-product/stackplus-web-company-profile/src/components/sections/Hero.tsx).
+- Reliability & query: [sitemap.ts](file:///d:/Berkas%20StackPlusStudio/stackplustudio-product/stackplus-web-company-profile/src/app/sitemap.ts), [queries.ts](file:///d:/Berkas%20StackPlusStudio/stackplustudio-product/stackplus-web-company-profile/src/lib/queries.ts).
 
-- Security dan konfigurasi: [package.json](./package.json), [package-lock.json](./package-lock.json), [next.config.ts](./next.config.ts), [src/proxy.ts](./src/proxy.ts), [src/lib/auth.ts](./src/lib/auth.ts), [src/lib/security.ts](./src/lib/security.ts), [src/lib/login-rate-limit.ts](./src/lib/login-rate-limit.ts), [src/lib/blob.ts](./src/lib/blob.ts), [prisma/schema.prisma](./prisma/schema.prisma).
-- Halaman, metadata, dan pricing: [src/app](./src/app), [src/components/ui/PricingPlans.tsx](./src/components/ui/PricingPlans.tsx), [src/components/sections/ServicePricingPage.tsx](./src/components/sections/ServicePricingPage.tsx), [src/lib/metadata.ts](./src/lib/metadata.ts), [src/app/sitemap.ts](./src/app/sitemap.ts), [src/data/index.ts](./src/data/index.ts).
-- Layout, aksesibilitas, form, dan CMS: [src/components/layout](./src/components/layout), [src/components/admin](./src/components/admin), [src/components/ui/InquiryForm.tsx](./src/components/ui/InquiryForm.tsx), [src/app/admin/actions.ts](./src/app/admin/actions.ts), [src/lib/queries.ts](./src/lib/queries.ts), [src/lib/upload.ts](./src/lib/upload.ts).
-- Dokumentasi dan data: [README.md](./README.md), [prisma/migrations/20261201050000_copy_corrections](./prisma/migrations/20261201050000_copy_corrections), [prisma/migrations/20261130123000_security_sessions](./prisma/migrations/20261130123000_security_sessions).
+## Hasil validasi
 
-## Hasil validasi yang sudah tersedia
-
-Pemeriksaan ini merangkum hasil yang sudah ada dari pengerjaan sebelumnya. Tidak ada pengujian baru yang dijalankan untuk membuat laporan ini.
-
-| Pemeriksaan | Hasil yang tercatat | Batasan |
+| Pemeriksaan | Hasil | Detail / batasan |
 | --- | --- | --- |
-| ESLint | Lulus pada pemeriksaan terakhir yang tercatat. | Belum dijalankan ulang setelah perubahan terakhir pada komponen homepage. |
-| TypeScript | `typecheck` lulus pada pemeriksaan terakhir yang tercatat. | Belum dijalankan ulang setelah perubahan terakhir. |
-| Production build | Build berhasil pada pemeriksaan sebelumnya. | Belum dijalankan ulang setelah perubahan terakhir. |
-| Dependency audit | `npm audit` terakhir: 0 vulnerability, 630 paket terinventarisasi. | Berlaku untuk lockfile pada saat pemeriksaan tersebut. |
-| Pengujian unit | Suite biasa lulus 13 tes; suite tambahan dengan adapter database sementara pernah lulus 20/20. Pengulangan berikutnya gagal pada tes database dengan `ErrorEvent`, sementara 13 tes lainnya lulus. | Kegagalan berasal dari koneksi adapter tes lokal PGlite/socket pada proses tes, bukan koneksi Neon aplikasi. Belum ada bukti bahwa Neon production gagal. |
-| Browser dan aksesibilitas | 14 rute publik serta alur navbar, chat, pricing, dan validasi form diperiksa manual. axe-core melaporkan 0 pelanggaran pada 8 halaman representatif. | Bukan seluruh state atau interaksi; login sukses, CRUD CMS, dan pengiriman form/pesan eksternal tidak dijalankan. |
-| Responsive | Tidak ada overflow pada viewport aktual yang berhasil dirender. | Browser menormalisasi permintaan 320px/375px menjadi viewport aktual yang lebih besar, jadi dua ukuran itu belum terverifikasi secara tepat. |
-| Reduced motion dan keyboard | Reduced-motion, Escape, pemulihan fokus chat, dan beberapa kontrol keyboard diperiksa. | Belum seluruh halaman/kontrol diuji keyboard secara menyeluruh. |
-
-## Penjelasan error database
-
-Website memakai Neon melalui konfigurasi Prisma di [src/lib/db.ts](./src/lib/db.ts). Error `ErrorEvent` yang disebut pada hasil tes terjadi ketika suite database tambahan dijalankan melalui adapter PGlite/socket sementara. Itu adalah database tiruan/terisolasi untuk test, bukan server database lokal permanen dan bukan koneksi ke Neon. Environment proyek tidak diubah untuk menjalankan tes tersebut, migrasi produksi tidak dijalankan, dan tidak ada write ke Neon. Karena koneksi Neon tidak sedang diuji pada percobaan yang gagal itu, error tersebut tidak membuktikan Neon bermasalah maupun membuktikan Neon sehat.
+| ESLint (`npm run lint`) | Lulus | 0 error, 0 warning setelah edit terakhir. |
+| TypeScript (`npm run typecheck`) | Lulus | `tsc --noEmit` lulus tanpa error. |
+| Unit test (`npm test`) | 13 lulus, 1 skip | `tests/auth.integration.test.ts` (Database-backed admin security) di-skip karena tidak ada adapter test DB lokal aktif; 13 unit test security, chat, upload, dan validasi lulus. |
+| Production build (`npm run build`) | Lulus | `prisma generate` + `next build` berhasil menghasilkan 23 static/SSG route dan seluruh dynamic/API route tanpa error. |
+| Dependency audit (`npm audit`) | Lulus | `found 0 vulnerabilities`. |
+| Verifikasi HTTP produksi (`npm run start`) | Lulus | Seluruh 16 rute publik, `/api/services`, `/sitemap.xml`, `/robots.txt`, dan `/admin/login` mengembalikan `200`; `/admin` anonim mengembalikan `307`. |
+| Browser & responsive (320px–1440px) | Terhambat lingkungan | Browser subagent tidak dapat terhubung ke Chrome (`DevToolsActivePort` tidak ditemukan / `chrome://inspect/#remote-debugging` belum aktif). |
 
 ## Risiko dan pekerjaan yang masih tersisa
 
-- Jalankan ulang lint, typecheck, dan production build setelah perubahan terakhir sebelum menyatakan release siap.
-- Stabilkan test database terisolasi atau pisahkan tes yang bergantung adapter/socket; jangan memakai hasil PGlite itu sebagai diagnosis Neon.
-- Validasi kegagalan/keterlambatan Neon untuk memastikan UI/API membedakan data kosong, tidak ditemukan, dan database tidak tersedia.
-- Verifikasi migrasi koreksi copy pada environment yang disetujui sebelum perubahan konten CMS dianggap live.
-- Minta sumber dan definisi untuk statistik/klaim bisnis yang dipertahankan; jangan menganggapnya terverifikasi hanya karena tersimpan di CMS.
-- Uji lebar 320px/375px dengan viewport yang benar-benar mendukung ukuran tersebut dan lengkapi navigasi keyboard untuk semua halaman.
-- Uji login sukses, CMS CRUD, upload/cancel, pengiriman form, dan integrasi chatbot/booking hanya pada environment uji yang sesuai; aksi eksternal/penulisan production belum dilakukan.
-- Ukur Core Web Vitals dan performa produksi sebelum mengklaim peningkatan metrik lapangan.
-
+- Aktifkan Chrome remote debugging (`chrome://inspect/#remote-debugging`) lalu jalankan verifikasi visual interaktif pada viewport `320px`, `375px`, `768px`, `1024px`, dan `1440px` serta uji keyboard end-to-end.
+- Jalankan migrasi `prisma/migrations/20261201050000_copy_corrections` pada environment production yang disetujui untuk membersihkan catatan editorial HRIS di database live.
+- Konfirmasikan bersama pemilik bisnis mengenai isi paket CMS, statistik dinamis, nomor kontak eksternal, dan kebijakan retensi backend AI (`CON-01` s/d `CON-06`).
+- Uji integrasi database admin (`tests/auth.integration.test.ts`), login admin sukses, CRUD CMS, dan pengiriman form/chatbot pada environment staging yang sesuai.

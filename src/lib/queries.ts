@@ -7,8 +7,8 @@ const publicWhere = { published: true } as const;
 const ordering = [{ featured: "desc" }, { sortOrder: "asc" }, { createdAt: "desc" }] as const;
 const summary = { id: true, slug: true, title: true, category: true, year: true, summary: true, role: true, metric: true, techStack: true, images: true, demoUrl: true, featured: true, published: true, sortOrder: true, createdAt: true, updatedAt: true } as const;
 
-export const getPublishedPortfolios = cache((category?: PortfolioCategory) =>
-  db.portfolio.findMany({ where: { ...publicWhere, ...(category ? { category } : {}) }, orderBy: [...ordering], select: summary }));
+export const getPublishedPortfolios = cache((category?: PortfolioCategory, take = 100) =>
+  db.portfolio.findMany({ where: { ...publicWhere, ...(category ? { category } : {}) }, orderBy: [...ordering], take, select: summary }));
 
 export const getLatestPortfolios = cache((take = 4) =>
   db.portfolio.findMany({ where: publicWhere, orderBy: [...ordering], take, select: summary }));

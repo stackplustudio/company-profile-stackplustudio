@@ -1,81 +1,70 @@
-import Image from "next/image";
+import { Compass, Eye, Layers, Target } from "lucide-react";
+import LoadingImage from "@/components/ui/LoadingImage";
+
+const missions = [
+  "Develop visual identities that are ready to be applied across modern digital ecosystems.",
+  "Deliver websites and digital products that are functional, scalable, and performance-driven.",
+  "Integrate design and development into a single, efficient workflow.",
+  "Become a strategic partner for businesses in their digital transformation and growth.",
+];
 
 export default function VisionMission() {
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-        
-        {/* Kolom Kiri: Header & Cards */}
-        <div className="flex flex-col">
-          
-          {/* Header Text */}
-          <div className="mb-10">
-            <p className="text-xs font-bold text-gray-600 tracking-widest uppercase mb-4">
-              › VISION & MISSION ‹
-            </p>
-            <h2 className="text-5xl md:text-6xl font-medium text-ink leading-[1.1] tracking-tight">
-              Driving <span className="text-primary font-bold">Vision</span><br />
-              Delivering <span className="text-primary font-bold">Mission</span>
+    <section className="border-y border-line bg-surface py-16 sm:py-24">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <div className="mb-12 grid gap-6 md:grid-cols-12 md:items-end">
+          <div className="md:col-span-8">
+            <p className="editorial-label mb-4">Vision & mission</p>
+            <h2 className="max-w-4xl text-4xl font-semibold leading-[1.02] tracking-[-.05em] text-white sm:text-5xl lg:text-6xl">
+              Clear direction. <span className="text-accent">Useful outcomes.</span>
             </h2>
           </div>
+          <p className="max-w-md text-sm leading-6 text-ink md:col-span-4 md:justify-self-end">
+            We bring design and technology together around a shared goal: digital work that serves people and supports the business behind it.
+          </p>
+        </div>
 
-          {/* Cards Container */}
-          <div className="flex flex-col gap-6">
-            
-            {/* Vision Card */}
-            <div className="bg-surface border border-line rounded-2xl p-8 shadow-sm">
-              <h3 className="text-xl font-bold text-gray-900 mb-4">Vision</h3>
-              <div className="flex items-start gap-3">
-                <div className="mt-0.5 flex-shrink-0">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="12" cy="12" r="10" fill="#0053f1"/>
-                    <path d="M8 12L11 15L16 9" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                </div>
-                <p className="text-gray-700 text-sm leading-relaxed">
-                  To become a digital product studio that helps businesses build digital products that are relevant, well-structured, and sustainable in the modern era.
-                </p>
-              </div>
+        <div className="grid gap-5 lg:grid-cols-12">
+          <div className="relative min-h-[360px] overflow-hidden rounded-2xl border border-line bg-surface-alt sm:min-h-[460px] lg:col-span-5">
+            <LoadingImage src="/images/area_diskusi3.jpeg" alt="StackPlus team discussing a digital product" sizes="(min-width: 1024px) 42vw, 100vw" className="object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-background/85 via-background/10 to-transparent" aria-hidden="true" />
+            <div className="absolute bottom-6 left-6 right-6">
+              <p className="editorial-label mb-2">One connected practice</p>
+              <p className="max-w-sm text-lg font-semibold leading-snug text-white">From the first question to the details users rely on.</p>
             </div>
+          </div>
 
-            {/* Mission Card */}
-            <div className="bg-surface border border-line rounded-2xl p-8 shadow-sm">
-              <h3 className="text-xl font-bold text-gray-900 mb-4">Mission</h3>
-              <ul className="space-y-4">
-                {[
-                  "Develop visual identities that are ready to be applied across modern digital ecosystems.",
-                  "Deliver websites and digital products that are functional, scalable, and performance-driven.",
-                  "Integrate design and development into a single, efficient workflow.",
-                  "Become a strategic partner for businesses in their digital transformation and growth."
-                ].map((item, index) => (
-                  <li key={index} className="flex items-start gap-3">
-                    <div className="mt-0.5 flex-shrink-0">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="12" cy="12" r="10" fill="#0053f1"/>
-                        <path d="M8 12L11 15L16 9" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                      </svg>
-                    </div>
-                    <p className="text-gray-700 text-sm leading-relaxed">
-                      {item}
-                    </p>
+          <div className="grid gap-5 lg:col-span-7 lg:grid-rows-2">
+            <article className="rounded-2xl border border-line bg-background p-6 sm:p-8">
+              <div className="mb-6 flex items-center gap-3">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent/10 text-accent"><Eye size={19} aria-hidden="true" /></span>
+                <div><p className="editorial-label mb-1">01 / Direction</p><h3 className="text-xl font-semibold text-white">Our vision</h3></div>
+              </div>
+              <p className="max-w-2xl text-sm leading-7 text-ink sm:text-base">
+                To become a digital product studio that helps businesses build products that are relevant, well-structured, and sustainable in the modern era.
+              </p>
+            </article>
+
+            <article className="rounded-2xl border border-line bg-background p-6 sm:p-8">
+              <div className="mb-6 flex items-center gap-3">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary/15 text-primary"><Compass size={19} aria-hidden="true" /></span>
+                <div><p className="editorial-label mb-1">02 / Practice</p><h3 className="text-xl font-semibold text-white">Our mission</h3></div>
+              </div>
+              <ul className="grid gap-4 sm:grid-cols-2">
+                {missions.map((item, index) => (
+                  <li key={item} className="flex gap-3 text-sm leading-6 text-ink">
+                    <span className="mt-0.5 shrink-0 text-accent" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                    <span>{item}</span>
                   </li>
                 ))}
               </ul>
-            </div>
-
+              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-4 text-xs text-ink">
+                <span className="flex items-center gap-2"><Layers size={15} className="text-accent" aria-hidden="true" /> Connected design and development</span>
+                <span className="flex items-center gap-2"><Target size={15} className="text-accent" aria-hidden="true" /> Work shaped around clear goals</span>
+              </div>
+            </article>
           </div>
         </div>
-
-        {/* Kolom Kanan: Gambar */}
-        <div className="w-full h-full min-h-[500px] bg-gray-200 rounded-3xl relative overflow-hidden shadow-lg lg:mt-8">
-           <Image 
-             src="/images/area_diskusi3.jpeg" // Pastikan nama file ini sesuai dengan yang ada di folder public/images kamu
-             alt="Tim layanan pelanggan StackPlus siap membantu"
-             fill sizes="(min-width: 1024px) 50vw, 100vw"
-             className="object-cover"
-           />
-        </div>
-
       </div>
     </section>
   );

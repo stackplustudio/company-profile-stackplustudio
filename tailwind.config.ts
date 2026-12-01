@@ -16,17 +16,22 @@ const config: Config = {
       },
       colors: {
         primary: {
-          DEFAULT: "#0053F1",
-          dark: "#003CB3",
+          DEFAULT: "#315EFF",
+          dark: "#2448CE",
         },
-        secondary: "#FCFBF6",
-        background: "#FCFBF6",
-        surface: "#FDFBF7",
-        "surface-alt": "#F6F3EC",
-        line: "#EAE5D9",
+        secondary: "#F2F1EC",
+        background: "#090A0D",
+        surface: "#111318",
+        "surface-alt": "#181A20",
+        line: "#2B2D34",
         ink: {
-          DEFAULT: "#423E3A",
-          dark: "#2A2724",
+          DEFAULT: "#24262D",
+          dark: "#090A0D",
+        },
+        accent: {
+          DEFAULT: "#D8F76A",
+          dark: "#B9D94E",
+          soft: "#29311D",
         },
       },
       keyframes: {

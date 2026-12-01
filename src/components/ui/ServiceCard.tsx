@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, Bot, Code, Layout, Palette, Smartphone } from "lucide-react";
+import { ArrowUpRight, Bot, Code, Layout, Palette, Smartphone } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-// Shared service destinations for the homepage and package pages.
 const ICONS: Record<string, typeof Layout> = {
   "UI/UX Design": Layout,
   "Web Development": Code,
@@ -11,7 +10,7 @@ const ICONS: Record<string, typeof Layout> = {
   "Branding Design": Palette,
 };
 
-const HREFS: Record<string, string> = {
+export const SERVICE_HREFS: Record<string, string> = {
   "UI/UX Design": "/service/ui-ux-design",
   "Web Development": "/service/web-development",
   "Mobile Development": "/service/mobile-development",
@@ -19,37 +18,36 @@ const HREFS: Record<string, string> = {
   "Branding Design": "/service/branding-design",
 };
 
+export function getServiceHref(name: string, fallback = "/service"): string {
+  const lower = name.toLowerCase();
+  if (lower.includes("web dev")) return SERVICE_HREFS["Web Development"];
+  if (lower.includes("ui/ux")) return SERVICE_HREFS["UI/UX Design"];
+  if (lower.includes("mobile")) return SERVICE_HREFS["Mobile Development"];
+  if (lower.includes("chatbot")) return SERVICE_HREFS["AI ChatBot"];
+  if (lower.includes("branding")) return SERVICE_HREFS["Branding Design"];
+  return SERVICE_HREFS[name] ?? fallback;
+}
+
 export default function ServiceCard({ title, desc, active }: { title: string; desc: string; active?: boolean }) {
   const Icon = ICONS[title] ?? Layout;
   return (
-    <div
-      data-blue-section={active ? true : undefined}
-      className={cn(
-        "group flex min-h-[280px] flex-col justify-between rounded-2xl p-8",
-        active
-          ? "bg-primary text-white shadow-xl shadow-primary/20 transition-transform duration-300 hover:-translate-y-1"
-          : "card-hover border border-line bg-surface text-gray-900"
-      )}
-    >
-      <div
-        className={cn(
-          "flex h-12 w-12 items-center justify-center rounded-full transition-all duration-300 group-hover:scale-110",
-          active ? "bg-white/20 text-white" : "bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white"
-        )}
-      >
-        <Icon size={24} aria-hidden />
-      </div>
+    <article className={cn(
+      "group flex h-full min-h-[300px] flex-col justify-between rounded-2xl border p-6 transition-colors duration-300 sm:p-8",
+      active ? "border-primary/50 bg-primary/10" : "border-line bg-surface hover:border-accent/60"
+    )}>
       <div>
-        <h3 className="mb-3 text-xl font-bold">{title}</h3>
-        <p className={cn("mb-6 text-sm", active ? "text-white" : "text-gray-600")}>{desc}</p>
-        <Link
-          href={HREFS[title] ?? "/service"}
-          className={cn("inline-flex min-h-11 items-center gap-2 text-sm font-bold", active ? "text-white" : "text-primary")}
-        >
-          View packages
-          <ArrowRight size={16} aria-hidden className="transition-transform group-hover:translate-x-1" />
-        </Link>
+        <div className="mb-8 flex items-start justify-between">
+          <span className={cn("flex h-12 w-12 items-center justify-center rounded-full", active ? "bg-primary text-white" : "bg-accent/10 text-accent")}>
+            <Icon size={22} aria-hidden="true" />
+          </span>
+          <span className="text-xs font-bold uppercase tracking-[.16em] text-ink">{active ? "Featured" : "StackPlus service"}</span>
+        </div>
+        <h2 className="mb-3 text-2xl font-semibold tracking-tight text-white">{title}</h2>
+        <p className="text-sm leading-6 text-ink">{desc}</p>
       </div>
-    </div>
+      <Link href={SERVICE_HREFS[title] ?? "/service"} className="mt-8 flex min-h-11 items-center justify-between border-t border-line pt-4 text-sm font-semibold text-white transition-colors group-hover:text-accent">
+        View packages <ArrowUpRight size={17} aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+      </Link>
+    </article>
   );
 }

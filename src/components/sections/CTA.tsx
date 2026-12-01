@@ -1,33 +1,14 @@
+import { Calendar, Mail } from "lucide-react";
 import InquiryForm from "@/components/ui/InquiryForm";
+import { SITE } from "@/lib/site";
 
 export default function CTA() {
-  return (
-    <section id="contact" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 mb-20">
-      <div data-blue-section className="relative bg-primary rounded-[16px] overflow-hidden px-8 py-16 md:p-16 lg:p-20 shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-12">
-        
-        <div aria-hidden="true" className="absolute -bottom-6 left-0 right-0 hidden justify-center overflow-hidden pointer-events-none opacity-10 select-none lg:flex">
-          <span className="text-[18vw] leading-none font-bold text-white whitespace-nowrap tracking-tighter">
-            STACKPLUS
-          </span>
-        </div>
-
-        <div className="relative z-10 max-w-xl w-full text-center lg:text-left">
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-[1.1] mb-6 tracking-tight">
-            Ready to start <br />
-            your next project?
-          </h2>
-          <p className="text-white text-base md:text-lg max-w-md mx-auto lg:mx-0 leading-relaxed">
-            Tell us what you are building and where you need support. We can discuss the scope, deliverables and next steps.
-          </p>
-        </div>
-
-        <div className="relative z-10 w-full max-w-md lg:w-[360px] flex-shrink-0">
-          <p className="text-white mb-4 font-medium text-center lg:text-left">Discuss your project</p>
-          
-          <InquiryForm id="cta-enquiry" subject="[Project enquiry] Website CTA" onBlue />
-        </div>
-
+  return <section id="contact" className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
+    <div className="grid gap-10 border-y border-line py-10 sm:py-14 lg:grid-cols-12 lg:gap-16">
+      <div className="lg:col-span-5"><p className="editorial-label mb-4">Contact StackPlus</p><h2 className="text-4xl font-semibold leading-[1.05] tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl">Tell us what you want to build.</h2><p className="mt-5 max-w-lg text-sm leading-6 text-ink sm:text-base">Share what you are building and where you need support. We will review the scope and reply with clear next steps.</p>
+        <div className="mt-8 space-y-3"><a href={`mailto:${SITE.email}`} className="flex min-h-11 items-center gap-3 text-sm text-white hover:text-accent"><Mail size={16} aria-hidden="true" className="text-accent" />{SITE.email}</a><a href={SITE.calendly} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-3 text-sm text-white hover:text-accent"><Calendar size={16} aria-hidden="true" className="text-accent" />Book a 30-minute call</a></div>
       </div>
-    </section>
-  );
+      <div className="lg:col-span-7"><InquiryForm id="cta-enquiry" subject="[Project enquiry] Website CTA" full /></div>
+    </div>
+  </section>;
 }

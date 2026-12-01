@@ -81,7 +81,7 @@ export default function RootLayout({
 
   return (
     <html lang="en" className={`${jakartaSans.variable} scroll-smooth`}>
-      <body className="font-sans bg-background text-gray-900 antialiased">
+      <body className="font-sans bg-background text-white antialiased">
         {/* Schema.org JSON-LD */}
         <script
           type="application/ld+json"
@@ -90,7 +90,7 @@ export default function RootLayout({
         
         <a href="#main-content" className="skip-link">Skip to main content</a>
         <Navbar />
-        <main id="main-content" tabIndex={-1} className="min-h-screen pt-28">
+        <main id="main-content" tabIndex={-1} className="public-content min-h-screen pt-24">
           {children}
         </main>
         <Footer />

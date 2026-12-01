@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Trash2 } from "lucide-react";
+import { LoadingSpinner } from "@/components/ui/LoadingState";
 import type { ActionResult } from "@/app/admin/actions";
 import { cn } from "@/lib/utils";
 
@@ -44,8 +45,10 @@ export default function DeleteButton({
           type="button"
           onClick={run}
           disabled={pending}
-          className="min-h-11 rounded-full bg-red-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-red-700 disabled:opacity-60"
+          aria-busy={pending}
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-red-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-red-700 disabled:opacity-60"
         >
+          {pending && <LoadingSpinner size={14} />}
           {pending ? "Deleting…" : "Confirm"}
         </button>
         <button

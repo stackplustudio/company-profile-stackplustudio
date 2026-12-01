@@ -1,58 +1,38 @@
 import Link from "next/link";
-import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+import LoadingImage from "@/components/ui/LoadingImage";
 
 export default function WhoWeAre() {
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-      
-      {/* Title Section */}
-      <div className="text-center mb-16">
-        <p className="text-xs font-bold text-gray-600 tracking-widest uppercase mb-4">
-          › ABOUT US ‹
-        </p>
-        <h1 className="text-5xl md:text-6xl font-medium text-ink tracking-tight">
-          Who <span className="text-primary font-bold">We</span> Are
-        </h1>
-      </div>
-
-      {/* Grid Cards */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        
-        {/* Left Card: Text & CTA */}
-        <div className="bg-surface border border-line rounded-[16px] p-10 lg:p-14 flex flex-col justify-between shadow-sm">
-          <h2 className="text-3xl md:text-4xl font-medium text-gray-900 leading-tight max-w-sm mb-16">
-            A Digital Product Solution Studio
-          </h2>
-          
-          <div>
-            <p className="text-gray-600 text-sm md:text-base leading-relaxed mb-8">
-              &quot;We are a digital product agency, applying stack-based thinking to structure every project in layers, creating products that are functional, effective, and deliver real business value.&quot;
+    <section className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
+      <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-10">
+        <div className="lg:col-span-7">
+          <p className="editorial-label mb-5">About StackPlus</p>
+          <h1 className="max-w-4xl text-5xl font-semibold leading-[.98] tracking-[-.06em] text-white sm:text-6xl lg:text-7xl">
+            Digital products, <span className="text-accent">shaped layer by layer.</span>
+          </h1>
+          <div className="mt-8 max-w-2xl border-l border-primary pl-5 sm:pl-7">
+            <h2 className="mb-3 text-lg font-semibold text-white sm:text-xl">A Digital Product Solution Studio</h2>
+            <p className="text-sm leading-7 text-ink sm:text-base">
+              We apply stack-based thinking to organize each project in clear layers, connecting design, engineering, and business goals to build useful digital products.
             </p>
-            <Link 
-              href="#contact" 
-              className="inline-block bg-primary text-white px-8 py-3.5 rounded-xl text-sm font-medium hover:bg-primary-dark transition-colors shadow-md"
-            >
-              Start a project
-            </Link>
           </div>
+          <Link href="#contact" className="mt-8 inline-flex min-h-11 items-center gap-3 text-sm font-bold text-white underline decoration-accent underline-offset-8 transition-colors hover:text-accent">
+            Start a project <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
         </div>
 
-        {/* Right Card: Logo */}
-        <div data-blue-section className="bg-primary rounded-[16px] flex items-center justify-center p-10 lg:p-14 min-h-[400px] shadow-lg relative overflow-hidden">
-          {/* Latar Belakang Dekoratif (Glow) */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
-          
-          {/* StackPlus Logo Image */}
-          <div className="relative z-10 w-full h-full min-h-[250px]"> 
-            <Image 
-              src="/icons/Logo Text 1.png" 
-              alt="StackPlus Logo" 
-              fill sizes="(min-width: 1024px) 450px, 80vw"
-              className="object-contain" 
-            />
+        <div className="relative lg:col-span-5">
+          <div className="absolute -left-4 -top-4 h-24 w-24 border-l border-t border-accent/70 sm:-left-6 sm:-top-6" aria-hidden="true" />
+          <div className="relative flex min-h-[330px] items-center justify-center overflow-hidden rounded-2xl border border-line bg-surface-alt p-10 sm:min-h-[410px]">
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(49,94,255,.18),transparent_65%)]" aria-hidden="true" />
+            <div className="absolute bottom-5 left-5 text-xs font-semibold uppercase tracking-[.2em] text-ink">Strategy / Design / Engineering</div>
+            <div className="relative h-36 w-full max-w-sm sm:h-44">
+              <LoadingImage src="/icons/Logo Text 1.png" alt="StackPlus Studio" sizes="(min-width: 1024px) 400px, 80vw" className="object-contain p-3" />
+            </div>
           </div>
+          <span className="absolute -bottom-3 right-5 h-6 w-6 rounded-full border-4 border-background bg-accent" aria-hidden="true" />
         </div>
-
       </div>
     </section>
   );

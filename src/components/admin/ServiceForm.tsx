@@ -7,6 +7,7 @@ import { saveService } from "@/app/admin/actions";
 import { SERVICE_TYPES } from "@/lib/categories";
 import type { ServiceInput } from "@/lib/validation";
 import { buttonStyles } from "@/components/ui/Button";
+import { LoadingSpinner } from "@/components/ui/LoadingState";
 import { Card } from "./ui";
 import { ChipsField, Field, LinesField, SelectInput, TextArea, TextInput, Toggle } from "./fields";
 
@@ -123,7 +124,8 @@ export default function ServiceForm({ id, initial }: { id?: string; initial?: Se
         <p role="alert" className="min-w-0 basis-full break-words text-sm font-medium text-red-600 empty:hidden">{error}</p>
         <div className="flex flex-shrink-0 items-center gap-3">
           <Link href="/admin/services" className={buttonStyles("outline", "md")}>Cancel</Link>
-          <button type="submit" disabled={pending} className={buttonStyles("primary", "md")}>
+          <button type="submit" disabled={pending} aria-busy={pending} className={buttonStyles("primary", "md")}>
+            {pending && <LoadingSpinner size={16} />}
             {pending ? "Saving…" : id ? "Save changes" : "Create package"}
           </button>
         </div>

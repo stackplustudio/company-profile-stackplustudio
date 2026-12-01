@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Bot, X, Send, MessageSquare, Loader2, Maximize2, Minimize2 } from "lucide-react";
+import { Bot, X, Send, MessageSquare, Maximize2, Minimize2 } from "lucide-react";
+import { LoadingSpinner } from "@/components/ui/LoadingState";
 import { sendChat } from "@/services/chatService";
 import { cn } from "@/lib/utils";
 
@@ -67,7 +68,7 @@ export default function Chatbot() {
       </div>
       <div role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions" className="flex-1 space-y-4 overflow-y-auto p-4">
         {messages.map((message, index) => <div key={index} className={cn("flex", message.role === "user" ? "justify-end" : "justify-start")}><p className={cn("max-w-[90%] whitespace-pre-wrap break-words rounded-2xl p-3 text-sm leading-relaxed", message.role === "user" ? "bg-primary text-white" : "border border-line bg-white text-ink-dark")}><span className="sr-only">{message.role === "user" ? "You: " : "Assistant: "}</span>{message.text}</p></div>)}
-        {loading && <p role="status" className="flex items-center gap-2 text-sm text-gray-600"><Loader2 size={16} aria-hidden className="animate-spin" />Preparing a reply…</p>}<div ref={end} />
+        {loading && <p role="status" className="flex items-center gap-2 text-sm text-gray-600"><LoadingSpinner size={16} />Preparing a reply…</p>}<div ref={end} />
       </div>
       <div className="shrink-0 border-t border-line bg-white p-3">
         <p className="mb-3 text-xs leading-relaxed text-gray-600">Messages go to our external AI service. Avoid sensitive information. <Link href="/privacy" className="font-semibold text-primary underline">Privacy details</Link></p>

@@ -1,9 +1,11 @@
 import Hero from "@/components/sections/Hero";
-import Stats from "@/components/sections/Stats";
 import Marquee from "@/components/sections/Marquee";
+import AboutPreview from "@/components/sections/AboutPreview";
+import Stats from "@/components/sections/Stats";
 import Expertise from "@/components/sections/Expertise";
-import Portfolio from "@/components/sections/Portfolio";
 import WhyUs from "@/components/sections/WhyUs";
+import WorkProcess from "@/components/sections/WorkProcess";
+import Portfolio from "@/components/sections/Portfolio";
 import CTA from "@/components/sections/CTA";
 
 export const revalidate = 60;
@@ -13,11 +15,13 @@ export default function Home() {
     <>
       <Hero />
       <Marquee />
-      <Expertise />
-      <Portfolio />
-      <WhyUs>
+      <AboutPreview>
         <Stats />
-      </WhyUs>
+      </AboutPreview>
+      <Expertise />
+      <WhyUs />
+      <WorkProcess />
+      <Portfolio />
       <CTA />
     </>
   );
