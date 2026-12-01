@@ -1,12 +1,7 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Client from "./Client";
 
-export const metadata: Metadata = {
-  title: "Branding & Logo Design",
-  description:
-    "Logo and social media design that makes your brand memorable. Branding packages from StackPlus Studio.",
-  alternates: { canonical: "/service/branding-design" },
-};
+export const metadata = pageMetadata("Logo and branding design", "Compare logo and social media design packages for your business from StackPlus Studio.", "/service/branding-design");
 
 export default function Page() {
   return <Client />;

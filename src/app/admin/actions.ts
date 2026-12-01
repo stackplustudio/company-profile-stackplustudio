@@ -7,9 +7,10 @@ import { Prisma } from "@/generated/prisma/client";
 import type { PortfolioCategory, ServiceType, StatSource } from "@/generated/prisma/enums";
 import { db } from "@/lib/db";
 import {
-  checkLoginRateLimit, clearFailedLogins, clearSessionCookie, recordFailedLogin,
+  clearSessionCookie, getSession, revokeAdminSessions,
   requireAdmin, setSessionCookie, verifyAdminCredentials,
 } from "@/lib/auth";
+import { consumeLoginAttempt } from "@/lib/login-rate-limit";
 import { deleteBlobs } from "@/lib/blob";
 import { portfolioSchema, serviceSchema, statSchema, type PortfolioInput, type ServiceInput, type StatInput } from "@/lib/validation";
 
@@ -19,22 +20,22 @@ export type ActionResult = { ok: true } | { ok: false; error: string; fieldError
 export async function loginAction(_prev: { error?: string } | undefined, formData: FormData) {
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const password = String(formData.get("password") ?? "");
-  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  const key = `${ip}:${email}`;
-
-  if (!checkLoginRateLimit(key).allowed) return { error: "Too many attempts. Please try again in a few minutes." };
-
-  const session = email && password ? await verifyAdminCredentials(email, password) : null;
-  if (!session) {
-    recordFailedLogin(key);
-    return { error: "Invalid email or password." };
+  if (email.length > 254 || password.length > 1024) return { error: "Invalid email or password." };
+  try {
+    if (!await consumeLoginAttempt(email, await headers())) return { error: "Too many attempts. Please try again in a few minutes." };
+    const session = email && password ? await verifyAdminCredentials(email, password) : null;
+    if (!session) return { error: "Invalid email or password." };
+    await setSessionCookie(session);
+  } catch (error) {
+    console.error("Login unavailable:", error instanceof Error ? error.name : "Unknown error");
+    return { error: "Sign-in is temporarily unavailable. Please try again later." };
   }
-  clearFailedLogins(key);
-  await setSessionCookie(session);
   redirect("/admin");
 }
 
 export async function logoutAction() {
+  const session = await getSession();
+  if (session) await revokeAdminSessions(session.adminId);
   await clearSessionCookie();
   redirect("/admin/login");
 }
@@ -69,10 +70,10 @@ export async function savePortfolio(id: string | null, input: PortfolioInput): P
       fieldErrors: parsed.error.flatten().fieldErrors as Record<string, string[]> };
   }
   const { slug: rawSlug, category, ...rest } = parsed.data;
-  const slug = await uniqueSlug(rawSlug || slugify(rest.title), id ?? undefined);
-  const data = { ...rest, slug, category: category as PortfolioCategory };
-
+  let slug = "";
   try {
+    slug = await uniqueSlug(rawSlug || slugify(rest.title), id ?? undefined);
+    const data = { ...rest, slug, category: category as PortfolioCategory };
     if (id) {
       const before = await db.portfolio.findUnique({ where: { id }, select: { images: true, slug: true } });
       if (!before) return { ok: false, error: "Project not found." };
@@ -121,12 +122,13 @@ export async function saveService(id: string | null, input: ServiceInput): Promi
     console.error("saveService failed:", error);
     return { ok: false, error: "Could not save the package. Please try again." };
   }
+  revalidatePath("/service", "layout");
   return { ok: true };
 }
 
 export async function deleteService(id: string): Promise<ActionResult> {
   await requireAdmin();
-  try { await db.servicePricing.delete({ where: { id } }); return { ok: true }; }
+  try { await db.servicePricing.delete({ where: { id } }); revalidatePath("/service", "layout"); return { ok: true }; }
   catch (error) { console.error("deleteService failed:", error); return { ok: false, error: "Could not delete the package." }; }
 }
 

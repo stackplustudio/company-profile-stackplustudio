@@ -6,17 +6,15 @@
   color-scheme: light;
 }
 
-/* Memaksa background terang dan teks gelap di seluruh halaman */
 body {
-  background-color: #FCFBF6 !important;
-  color: #111827 !important;
+  background-color: #FCFBF6;
+  color: #111827;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-/* Animasi muncul saat di-scroll (dipakai komponen Reveal) */
 .reveal {
   opacity: 0;
   transform: translateY(24px);
@@ -25,4 +23,22 @@ html {
 .reveal.is-visible {
   opacity: 1;
   transform: none;
+}
+@layer base {
+  :where(a[href], button, summary, [role="button"], [role="tab"], [role="switch"], select, label[for], label:has(input[type="checkbox"]), label:has(input[type="radio"])) { cursor: pointer; }
+  :where(button:disabled, input:disabled, select:disabled) { cursor: not-allowed; }
+  :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 3px solid #0053F1 !important;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px #FFFFFF;
+  }
+  :where(input:not([type="hidden"]), textarea, select) { font-size: max(1rem, 1em); }
+  :where(h1, h2, h3, p, li) { overflow-wrap: anywhere; }
+}
+.skip-link { position: fixed; left: 1rem; top: 1rem; z-index: 200; transform: translateY(-160%); border-radius: .75rem; background: #423E3A; color: white; padding: .75rem 1rem; }
+.skip-link:focus { transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  html, html.scroll-smooth { scroll-behavior: auto !important; }
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
 }

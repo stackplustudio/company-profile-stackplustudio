@@ -4,14 +4,9 @@ import ValueSection from "@/components/sections/ValueSection";
 import Team from "@/components/sections/Team";
 import CTA from "@/components/sections/CTA";
 
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "About Us – Our Team, Vision & Values",
-  description:
-    "Meet StackPlus Studio: a digital agency team building websites, mobile apps, AI chatbots and UI/UX designs, driven by quality and clear communication.",
-  alternates: { canonical: "/about" },
-};
+export const metadata = pageMetadata("About our team, vision and values", "Meet the StackPlus Studio team and learn how we approach websites, mobile apps, AI chatbots, UI/UX and branding.", "/about");
 
 export default function AboutPage() {
   return (

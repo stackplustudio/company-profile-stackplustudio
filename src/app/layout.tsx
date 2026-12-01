@@ -5,6 +5,8 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Chatbot from "@/components/ui/Chatbot";
 import { SITE } from "@/lib/site";
+import { SOCIAL_IMAGE } from "@/lib/metadata";
+import { serializeJsonLd } from "@/lib/security";
 
 // Satu font untuk seluruh situs. Dimuat lokal (self-hosted) sebagai variable font 200-800,
 // diekspos sebagai CSS variable --font-sans yang dipakai Tailwind (font-sans).
@@ -32,15 +34,15 @@ export const metadata: Metadata = {
     description: "Turning ideas into digital products. Web development, mobile apps, AI chatbots, UI/UX and branding.",
     url: "/",
     siteName: SITE.name,
-    images: [{ url: "/icons/logo4.png", width: 1200, height: 630, alt: "StackPlus Studio" }],
+    images: [{ url: SOCIAL_IMAGE, width: 512, height: 512, alt: "StackPlus Studio" }],
     locale: "en_US",
     type: "website",
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "StackPlus Studio | Digital Solutions",
     description: "Custom web development, mobile apps and AI chatbots.",
-    images: ["/icons/logo4.png"],
+    images: [SOCIAL_IMAGE],
   },
   robots: { index: true, follow: true },
 };
@@ -59,10 +61,10 @@ export default function RootLayout({
       name: SITE.name,
       alternateName: ["StackPlus", "Stack Plus Studio"],
       url: SITE.url,
-      logo: `${SITE.url}/icons/logo4.png`,
+      logo: `${SITE.url}${SOCIAL_IMAGE}`,
       sameAs: [SITE.social.instagram, SITE.social.tiktok, SITE.social.linkedin],
       contactPoint: [
-        { "@type": "ContactPoint", email: SITE.email, telephone: "+6285769042975", contactType: "customer service" },
+        { "@type": "ContactPoint", email: SITE.email, contactType: "customer service" },
       ],
       description: "Digital agency for web development, mobile apps, AI chatbots, UI/UX design and branding.",
     },
@@ -83,11 +85,12 @@ export default function RootLayout({
         {/* Schema.org JSON-LD */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
         />
         
+        <a href="#main-content" className="skip-link">Skip to main content</a>
         <Navbar />
-        <main className="min-h-screen pt-28">
+        <main id="main-content" tabIndex={-1} className="min-h-screen pt-28">
           {children}
         </main>
         <Footer />

@@ -1,13 +1,8 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import ReachUs from "@/components/sections/ReachUs";
 import CTA from "@/components/sections/CTA";
 
-export const metadata: Metadata = {
-  title: "Contact Us – Start Your Project",
-  description:
-    "Talk to StackPlus Studio about your website, mobile app, AI chatbot or design project. Reach us by email, WhatsApp or book a free 30-minute call.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata = pageMetadata("Contact our team", "Discuss your website, mobile app, AI chatbot or design project with StackPlus Studio by email, WhatsApp or a scheduled call.", "/contact");
 
 export default function ContactPage() {
   return (

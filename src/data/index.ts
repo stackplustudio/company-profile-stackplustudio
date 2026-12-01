@@ -38,154 +38,80 @@ export const footerLinks = {
 export const expertiseData = [
   {
     title: "UI/UX Design",
-    desc: "Crafting intuitive and aesthetically pleasing digital experiences that engage users.",
+    desc: "Research, wireframes and interface designs for the screens and user journeys in your product.",
     isActive: true, // Card pertama warnanya biru
     href: "/service#uiux"
   },
   {
     title: "Web Development",
-    desc: "Building scalable, high-performance web applications using cutting-edge technologies.",
+    desc: "Company profiles, online stores and web applications with the features your team needs.",
     isActive: false,
     href: "/service#webdev"
   },
   {
     title: "Mobile Development",
-    desc: "Developing cross-platform mobile apps that provide a seamless user experience.",
+    desc: "Mobile applications for iOS and Android, with platform and integration choices agreed for each project.",
     isActive: false,
     href: "/service#mobiledev"
   },
   {
     title: "AI ChatBot",
-    desc: "Building scalable, high-performance web applications using cutting-edge technologies.",
+    desc: "AI assistants for customer questions, sales conversations and knowledge retrieval.",
     isActive: false,
     href: "/service#chatbot"
   },
   {
     title: "Branding Design",
-    desc: "Developing cross-platform mobile apps that provide a seamless user experience.",
+    desc: "Logo and social media design with the visual assets specified in your package.",
     isActive: false,
     href: "/service#branding"
   },
 ];
 
-// --- DATA PORTFOLIO ---
-export const portfolioData = [
-  {
-    title: "Alvi Ardhi Publishing",
-    tags: "#UI/UX Design #Web Development",
-    image: "/images/alvi.png", // Nanti ganti dengan path gambar asli Anda
-  },
-  {
-    title: "PT Jantara",
-    tags: "UI/UX Design",
-    image: "/images/Hexavue.png",
-  },
-  {
-    title: "PT Jantara",
-    tags: "UI/UX Design",
-    image: "/images/arsicon.png",
-  },
-  {
-    title: "Area Kerja",
-    tags: "UI/UX Design",
-    image: "/images/kerja.png",
-  },
-];
 // --- DATA TEAM ---
 export const teamData = [
-  { 
-    name: "Zauzan Adzani", 
-    role: "PROJECT MANAGER", 
+  {
+    name: "Zauzan Adzani",
+    role: "PROJECT MANAGER",
     image: "/images/zauzan.png", // <-- Koma ini yang tadi hilang
-    instagram: "https://www.instagram.com/zauzandz_/", 
-    linkedin: "https://www.linkedin.com/in/zauzandz/"   
+    instagram: "https://www.instagram.com/zauzandz_/",
+    linkedin: "https://www.linkedin.com/in/zauzandz/"
   },
-  { 
-    name: "Valent Destra", 
-    role: "UI/UX DESIGNER", 
+  {
+    name: "Valent Destra",
+    role: "UI/UX DESIGNER",
     image: "/images/valen.png",
     instagram: "https://www.instagram.com/vldpsh_/",
     linkedin: "https://www.linkedin.com/in/valentdestra/?locale=in"
   },
-  { 
-    name: "Budi Cahyono", 
-    role: "DEVELOPER", 
+  {
+    name: "Budi Cahyono",
+    role: "DEVELOPER",
     image: "/images/budi.png",
-    instagram: "https://www.instagram.com/budii.cahyonoo/", 
+    instagram: "https://www.instagram.com/budii.cahyonoo/",
     linkedin: "https://www.linkedin.com/in/budi-cahyono-976491246/"
   },
-  { 
-    name: "Raisha Nayyara", 
-    role: "PRODUCT DEVELOPMENT", 
+  {
+    name: "Raisha Nayyara",
+    role: "PRODUCT DEVELOPMENT",
     image: "/images/raisa.png",
     instagram: "https://www.instagram.com/raishanayyaraa/",
     linkedin: "https://www.linkedin.com/in/raisha-nayyara/"
   },
-  { 
-    name: "Rafael Kristanto", 
-    role: "AI ENGINEER", 
+  {
+    name: "Rafael Kristanto",
+    role: "AI ENGINEER",
     image: "/images/rafael.jpeg",
     instagram: "https://www.instagram.com/rafaelaktbn/",
     linkedin: "https://www.linkedin.com/in/rafael-asi-kristanto-tambunan/"
   },
-  { 
-    name: "Arief Rachman", 
-    role: "SOCIAL MEDIA SPECIALIST", 
+  {
+    name: "Arief Rachman",
+    role: "SOCIAL MEDIA SPECIALIST",
     image: "/images/arief.jpeg",
     instagram: "https://www.instagram.com/ariefrachh/",
     linkedin: "https://www.linkedin.com/in/arief-rachman25/"
   },
-];
-// --- DATA KATEGORI & DETAIL PORTFOLIO ---
-export const portfolioCategories = [
-  "UI/UX DESIGN",
-  "WEB DEVELOPMENT",
-  "APPS DEVELOPMENT",
-  "AI CHATBOT",
-  "BRANDING"
-];
-
-export const detailedPortfolioData = [
-  // 1. Kategori: UI/UX DESIGN
-  {
-    year: "2026",
-    title: "Faheema Academy",
-    features: ["User Research", "Wireframing", "Prototyping", "Usability Testing"],
-    category: "UI/UX DESIGN",
-    images: ["/images/arief.jpeg", "/images/arief.jpeg"] // Ganti dengan path asli
-  },
-  // 2. Kategori: WEB DEVELOPMENT
-  {
-    year: "2026",
-    title: "StackPlus Corporate Web",
-    features: ["Next.js Framework", "Responsive Design", "SEO Optimized", "Fast Loading"],
-    category: "WEB DEVELOPMENT",
-    images: ["/images/budi.png", "/images/budi.png"] 
-  },
-  // 3. Kategori: APPS DEVELOPMENT
-  {
-    year: "2025",
-    title: "HRIS Mobile System",
-    features: ["Cross-Platform (Flutter)", "Real-time Attendance", "Leave Management", "Push Notifications"],
-    category: "APPS DEVELOPMENT",
-    images: ["/images/raisa.png", "/images/raisa.png"] 
-  },
-  // 4. Kategori: AI CHATBOT
-  {
-    year: "2026",
-    title: "Smart CS Assistant",
-    features: ["LLM Integration", "Custom Knowledge Base", "Context Memory", "Dashboard Analytics"],
-    category: "AI CHATBOT",
-    images: ["/images/rafael.jpeg", "/images/rafael.jpeg"] 
-  },
-  // 5. Kategori: BRANDING
-  {
-    year: "2025",
-    title: "Hexavue Identity",
-    features: ["Logo Suite", "Color System", "Brand Guidelines", "Stationery Mockups"],
-    category: "BRANDING",
-    images: ["/images/valen.png", "/images/valen.png"] 
-  }
 ];
 // --- DATA PRICING WEB DEVELOPMENT ---
 export const webDevPricingTabs = [
@@ -194,18 +120,18 @@ export const webDevPricingTabs = [
 
 // Template dasar untuk dipakai di tab yang belum di-custom
 const baseWebDevPlans = [
-  { name: "Lite", desc: "Basic plan tailored for this specific service.", benefits: ["Free Domain", "Basic Features", "Standard Design", "1x Revisi"], codeTypes: ["Wordpress"], techTools: ["Hostinger"], isPro: false },
-  { name: "Pro", desc: "Advanced features to grow your digital presence.", benefits: ["Free Domain", "Advanced Features", "Custom Design", "Analytics", "3x Revisi"], codeTypes: ["Next.js", "TailwindCSS"], techTools: ["Vercel", "Cloudflare"], isPro: true },
-  { name: "Advance", desc: "Full-scale solution for serious businesses.", benefits: ["High Performance", "API Integration", "SEO Optimized", "Priority Support"], codeTypes: ["Next.js", "Node.js"], techTools: ["AWS", "Vercel"], isPro: false },
-  { name: "Custom", desc: "Enterprise-grade solution built from scratch.", benefits: ["Unlimited Revisions", "Dedicated Manager", "White-label", "24/7 Support"], codeTypes: ["Microservices", "Any Stack"], techTools: ["Custom Cloud", "CI/CD"], isPro: false }
+  { name: "Lite", desc: "A focused starter website with a defined page and feature scope.", benefits: ["Free Domain", "Basic Features", "Standard Design", "1x Revisi"], codeTypes: ["Wordpress"], techTools: ["Hostinger"], isPro: false },
+  { name: "Pro", desc: "A custom website with broader page, integration and analytics scope.", benefits: ["Free Domain", "Advanced Features", "Custom Design", "Analytics", "3x Revisi"], codeTypes: ["Next.js", "TailwindCSS"], techTools: ["Vercel", "Cloudflare"], isPro: true },
+  { name: "Advance", desc: "A larger website or web application with custom integrations and support planning.", benefits: ["High Performance", "API Integration", "SEO Optimized", "Priority Support"], codeTypes: ["Next.js", "Node.js"], techTools: ["AWS", "Vercel"], isPro: false },
+  { name: "Custom", desc: "A tailored web platform scoped around your architecture, integrations and operating needs.", benefits: ["Flexible revisions", "Dedicated manager", "White-label", "Support plan"], codeTypes: ["Microservices", "Any Stack"], techTools: ["Custom Cloud", "CI/CD"], isPro: false }
 ];
 
 // Data lengkap per kategori tab
 export const webDevPricingData: Record<string, PricingPlan[]> = {
   "GENERAL": [
-    { name: "Lite", desc: "For solo creators or small teams launching their first site.", benefits: ["Free Domain (.com, .co.id, .id)", "Scope terbatas (fitur/halaman dasar)", "Template-based design", "Core functionality only", "Basic integration", "Basic SEO setup", "1x revisi", "Standard documentation", "Delivery cepat"], codeTypes: ["Wordpress", "Framer"], techTools: ["Hostinger", "Vercel", "Render", "Cloudflare R2"], isPro: false },
-    { name: "Pro", desc: "For solo creators or small teams launching their first site.", benefits: ["Free Domain (.com, .co.id, .id)", "Scope menengah", "Semi / full custom design", "Advanced core features", "Third-party integration", "Analytics setup", "Performance improvement", "2-3x revisi", "Basic training", "Extended documentation"], codeTypes: ["Next.js", "React.js", "TailwindCSS"], techTools: ["Hostinger", "Vercel", "Render", "Cloudflare R2"], isPro: true },
-    { name: "Advance", desc: "For solo creators or small teams launching their first site.", benefits: ["Scope luas", "Fully custom design", "Advanced feature set", "API integration", "Performance optimization", "Security enhancement", "Advanced analytics", "3-5x revisi", "1 bulan support", "Scalability-ready architecture"], codeTypes: ["Next.js", "React.js", "Node.js", "Laravel"], techTools: ["Hostinger", "Vercel", "Render", "Cloudflare R2"], isPro: false },
+    { name: "Lite", desc: "A simple company profile with a defined page count and core contact flow.", benefits: ["Free Domain (.com, .co.id, .id)", "Scope terbatas (fitur/halaman dasar)", "Template-based design", "Core functionality only", "Basic integration", "Basic SEO setup", "1x revisi", "Standard documentation", "Delivery cepat"], codeTypes: ["Wordpress", "Framer"], techTools: ["Hostinger", "Vercel", "Render", "Cloudflare R2"], isPro: false },
+    { name: "Pro", desc: "A company profile with custom sections, integrations and analytics setup.", benefits: ["Free Domain (.com, .co.id, .id)", "Scope menengah", "Semi / full custom design", "Advanced core features", "Third-party integration", "Analytics setup", "Performance improvement", "2-3x revisi", "Basic training", "Extended documentation"], codeTypes: ["Next.js", "React.js", "TailwindCSS"], techTools: ["Hostinger", "Vercel", "Render", "Cloudflare R2"], isPro: true },
+    { name: "Advance", desc: "A larger company profile with custom features, APIs and a documented support plan.", benefits: ["Scope luas", "Fully custom design", "Advanced feature set", "API integration", "Performance optimization", "Security enhancement", "Advanced analytics", "3-5x revisi", "1 bulan support", "Scalability-ready architecture"], codeTypes: ["Next.js", "React.js", "Node.js", "Laravel"], techTools: ["Hostinger", "Vercel", "Render", "Cloudflare R2"], isPro: false },
     { name: "Custom", desc: "For large-scale enterprises with specific, complex requirements.", benefits: ["Everything in Advance", "Tailored architecture design", "Dedicated project manager", "On-premise / Hybrid cloud deployment", "Advanced security auditing", "Custom API development", "White-label solution", "Priority 24/7 technical support", "Source code ownership", "Flexible maintenance & update plans"], codeTypes: ["Any Stack (Custom)", "Microservices", "Python/Django/Go"], techTools: ["AWS/GCP/Azure", "Docker/K8s", "Custom Database", "CI/CD Pipeline"], isPro: false }
   ],
   "COMPANY PROFILE": [
@@ -231,8 +157,8 @@ export const webDevPricingData: Record<string, PricingPlan[]> = {
 // --- DATA LIFECYCLE (WEB & APP DEVELOPMENT) ---
 export const lifecycleData = [
   {
-    title: "DELIVERY & CONSULTATION",
-    desc: "We define the app vision, target users, core features, and platform strategy (Android, iOS, or cross-platform) to align business goals with product direction."
+    title: "DISCOVERY & CONSULTATION",
+    desc: "We agree the product goals, users, core features and target platforms before defining the project scope."
   },
   {
     title: "REQUIREMENT GATHERING",
@@ -263,7 +189,7 @@ export const lifecycleData = [
 export const uiUxPricingPlans = [
   {
     name: "Basic",
-    desc: "For solo creators or small teams launching their first site.",
+    desc: "UI/UX design for the screens, flows and deliverables listed in this package.",
     benefits: [
       "+5 Halaman",
       "Wireframing",
@@ -276,7 +202,7 @@ export const uiUxPricingPlans = [
   },
   {
     name: "Pro",
-    desc: "For solo creators or small teams launching their first site.",
+    desc: "UI/UX design for the screens, flows and deliverables listed in this package.",
     benefits: [
       "+10 - 20 Halaman",
       "Riset UX",
@@ -292,7 +218,7 @@ export const uiUxPricingPlans = [
   },
   {
     name: "Custom",
-    desc: "For solo creators or small teams launching their first site.",
+    desc: "UI/UX design for the screens, flows and deliverables listed in this package.",
     benefits: [
       "Jumlah Halaman Custom",
       "Riset UX",
@@ -399,7 +325,7 @@ export const aiChatbotLifecycleData = [
   { title: "KNOWLEDGE GATHERING", desc: "Collect, clean, and structure data sources (PDFs, FAQs, docs) to build a robust foundation for the AI." },
   { title: "PERSONA & PROMPT DESIGN", desc: "Design the AI's persona, tone of voice, and craft precise system prompts to guide its behavior." },
   { title: "MODEL & RAG SETUP", desc: "Develop the conversational logic, implement Retrieval-Augmented Generation (RAG), and connect LLMs." },
-  { title: "TESTING & REFINEMENT", desc: "Simulate conversations, test edge cases, and refine the model to prevent hallucinations and errors." },
+  { title: "TESTING & REFINEMENT", desc: "Test conversations and edge cases, then refine responses to reduce errors and identify where human review is needed." },
   { title: "DEPLOYMENT & INTEGRATION", desc: "Launch the chatbot across selected channels (Web, WhatsApp) and integrate with existing CRMs." },
   { title: "MONITORING & OPTIMIZATION", desc: "Analyze chat logs, gather user feedback, and continuously update the knowledge base to improve accuracy." }
 ];
@@ -408,23 +334,23 @@ export const brandingPricingTabs = ["LOGO", "SOCIAL MEDIA DESIGN"];
 
 export const brandingPricingData: Record<string, PricingPlan[]> = {
   "LOGO": [
-    { 
-      name: "Launch", 
-      desc: "For solo creators or small teams launching their first site.", 
-      benefits: ["1 konsep logo", "1x revisi", "Primary logo saja", "File PNG (background transparan)", "File JPG", "1 mockup preview"], 
-      isPro: false 
+    {
+      name: "Launch",
+      desc: "Logo design with the concepts, revisions and file formats listed in this package.",
+      benefits: ["1 konsep logo", "1x revisi", "Primary logo saja", "File PNG (background transparan)", "File JPG", "1 mockup preview"],
+      isPro: false
     },
-    { 
-      name: "Growth", 
-      desc: "For solo creators or small teams launching their first site.", 
-      benefits: ["2-3 konsep logo", "3x revisi", "Primary + Secondary logo", "Submark", "Color palette (HEX, RGB, CMYK)", "Font recommendation", "File AI + EPS + PNG + JPG", "3-4 mockup aplikasi"], 
-      isPro: true 
+    {
+      name: "Growth",
+      desc: "Logo design with the concepts, revisions and file formats listed in this package.",
+      benefits: ["2-3 konsep logo", "3x revisi", "Primary + Secondary logo", "Submark", "Color palette (HEX, RGB, CMYK)", "Font recommendation", "File AI + EPS + PNG + JPG", "3-4 mockup aplikasi"],
+      isPro: true
     },
-    { 
-      name: "Scale", 
-      desc: "For solo creators or small teams launching their first site.", 
-      benefits: ["Logo suite lengkap", "Color system lengkap + kombinasi usage", "Typography system (heading, body, hierarchy)", "Clear space & minimum size", "Do & Don't logo usage", "Pattern / graphic element", "Basic layout system", "Brand guideline 15-20 halaman (PDF)", "5-6 mockup sesuai industri"], 
-      isPro: false 
+    {
+      name: "Scale",
+      desc: "Logo design with the concepts, revisions and file formats listed in this package.",
+      benefits: ["Logo suite lengkap", "Color system lengkap + kombinasi usage", "Typography system (heading, body, hierarchy)", "Clear space & minimum size", "Do & Don't logo usage", "Pattern / graphic element", "Basic layout system", "Brand guideline 15-20 halaman (PDF)", "5-6 mockup sesuai industri"],
+      isPro: false
     }
   ],
   "SOCIAL MEDIA DESIGN": [
@@ -450,4 +376,3 @@ export const whyUsData = {
   imageTwo: "/images/area_diskusi2.jpeg",  // Ganti dengan nama file Foto Tim Bekerja kamu
   // ... data lainnya seperti title atau desc jika ada
 };
-

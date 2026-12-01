@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 /** Semua input form admin ada di sini supaya tampilannya seragam. */
 
 export const inputClass =
-  "w-full rounded-[12px] border border-line bg-white px-4 py-2.5 text-sm text-ink placeholder:text-ink/40 " +
+  "w-full rounded-[12px] border border-gray-500 bg-white px-4 py-2.5 text-sm text-ink placeholder:text-ink/80 " +
   "transition focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15 disabled:opacity-60";
 
 export function Field({
@@ -34,7 +34,7 @@ export function Field({
       {error ? (
         <p role="alert" className="mt-1.5 text-xs font-medium text-red-600">{error}</p>
       ) : hint ? (
-        <p className="mt-1.5 text-xs text-ink/50">{hint}</p>
+        <p className="mt-1.5 text-xs text-ink/80">{hint}</p>
       ) : null}
     </div>
   );
@@ -67,7 +67,7 @@ export function Toggle({
     <div className="flex items-start justify-between gap-4">
       <div>
         <p className="text-sm font-bold text-ink-dark">{label}</p>
-        {description && <p className="mt-0.5 text-xs text-ink/60">{description}</p>}
+        {description && <p className="mt-0.5 text-xs text-ink/80">{description}</p>}
       </div>
       <button
         type="button"
@@ -76,16 +76,15 @@ export function Toggle({
         aria-label={label}
         onClick={() => onChange(!checked)}
         className={cn(
-          "relative mt-0.5 h-6 w-11 flex-shrink-0 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20",
-          checked ? "bg-primary" : "bg-line"
+          "relative mt-0.5 flex h-11 w-12 flex-shrink-0 items-center rounded-lg transition-colors"
         )}
       >
-        <span
+        <span aria-hidden className={cn("relative block h-6 w-11 rounded-full border transition-colors", checked ? "border-primary bg-primary" : "border-gray-500 bg-gray-600")}><span
           className={cn(
             "absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform",
             checked && "translate-x-5"
           )}
-        />
+        /></span>
       </button>
     </div>
   );
@@ -108,9 +107,8 @@ export function ChipsField({
   const [draft, setDraft] = useState("");
 
   function add(raw: string) {
-    const item = raw.trim();
-    if (!item || value.includes(item) || value.length >= max) return;
-    onChange([...value, item]);
+    const next = [...new Set([...value, ...raw.split(",").map((item) => item.trim()).filter(Boolean)])].slice(0, max);
+    if (next.length !== value.length) onChange(next);
   }
 
   return (
@@ -122,7 +120,7 @@ export function ChipsField({
             type="button"
             aria-label={`Remove ${chip}`}
             onClick={() => onChange(value.filter((c) => c !== chip))}
-            className="rounded-full p-0.5 hover:bg-primary hover:text-white"
+            className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-primary hover:text-white"
           >
             <X size={12} aria-hidden />
           </button>
@@ -136,7 +134,7 @@ export function ChipsField({
         onChange={(e) => {
           const text = e.target.value;
           if (text.includes(",")) {
-            text.split(",").forEach(add);
+            add(text);
             setDraft("");
           } else setDraft(text);
         }}
@@ -153,7 +151,7 @@ export function ChipsField({
           add(draft);
           setDraft("");
         }}
-        className="min-w-[120px] flex-1 bg-transparent px-2 py-1 text-sm text-ink placeholder:text-ink/40 focus:outline-none"
+        className="min-w-[120px] flex-1 bg-transparent px-2 py-1 text-sm text-ink placeholder:text-ink/80 focus:outline-none"
       />
     </div>
   );

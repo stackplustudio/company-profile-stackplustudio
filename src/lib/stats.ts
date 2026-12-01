@@ -35,7 +35,6 @@ export function resolveStat(stat: StatRecord, now: Date = new Date()): StatView 
 
 export const formatStat = (v: StatView) => `${v.value.toFixed(v.decimals)}${v.suffix}`;
 
-/** Dipakai hanya bila database tidak terjangkau. */
 export const DEFAULT_STATS: StatRecord[] = [
   { id: "d0", label: "Experience", unit: "Years", icon: "calendar", source: "YEARS_SINCE_FOUNDING", value: 0, suffix: "+" },
   { id: "d1", label: "Products", unit: "Delivered", icon: "rocket", source: "MANUAL", value: 11, suffix: "" },

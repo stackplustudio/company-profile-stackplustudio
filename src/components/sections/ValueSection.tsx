@@ -14,7 +14,7 @@ export default function ValueSection() {
       
       {/* Header Text */}
       <div className="mb-12">
-        <p className="text-xs font-bold text-gray-400 tracking-widest uppercase mb-4">
+        <p className="text-xs font-bold text-gray-600 tracking-widest uppercase mb-4">
           › VALUE ‹
         </p>
         <h2 className="text-5xl md:text-6xl font-medium text-ink leading-[1.1] tracking-tight">
@@ -30,7 +30,7 @@ export default function ValueSection() {
         <Image 
           src="/images/areakerja_landscape1.jpeg" // Pastikan nama file ini sesuai dengan yang ada di foldermu
           alt="Tim Meeting StackPlus" 
-          fill 
+          fill sizes="100vw"
           className="object-cover" 
         />
 
@@ -61,7 +61,7 @@ export default function ValueSection() {
           </ul>
           
           {/* Footer Card */}
-          <p className="text-white/60 text-xs mt-4 pt-4 border-t border-white/10">
+          <p className="text-white text-xs mt-4 pt-4 border-t border-white/10">
             © 2026 Stackplus Studio
           </p>
           

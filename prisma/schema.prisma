@@ -77,9 +77,19 @@ model AdminUser {
   id           String   @id @default(cuid())
   email        String   @unique
   passwordHash String
+  sessionVersion Int @default(0)
   createdAt    DateTime @default(now())
 
   @@map("admin_users")
+}
+
+model LoginRateBucket {
+  key String @id
+  count Int
+  expiresAt DateTime
+
+  @@index([expiresAt])
+  @@map("login_rate_buckets")
 }
 
 model SiteStat {

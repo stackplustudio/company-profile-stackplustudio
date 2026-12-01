@@ -23,10 +23,15 @@ export default function DeleteButton({
 
   function run() {
     startTransition(async () => {
+      try {
       const res = await action(id);
       if (res.ok) router.refresh();
       else {
         setError(res.error);
+        setConfirming(false);
+      }
+      } catch {
+        setError("The item could not be deleted. Sign in again or retry when your connection is restored.");
         setConfirming(false);
       }
     });
@@ -39,7 +44,7 @@ export default function DeleteButton({
           type="button"
           onClick={run}
           disabled={pending}
-          className="rounded-full bg-red-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-red-700 disabled:opacity-60"
+          className="min-h-11 rounded-full bg-red-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-red-700 disabled:opacity-60"
         >
           {pending ? "Deleting…" : "Confirm"}
         </button>
@@ -47,7 +52,7 @@ export default function DeleteButton({
           type="button"
           onClick={() => setConfirming(false)}
           disabled={pending}
-          className="rounded-full border border-line px-3 py-1.5 text-xs font-bold text-ink hover:bg-surface-alt"
+          className="min-h-11 rounded-full border border-line px-3 py-1.5 text-xs font-bold text-ink hover:bg-surface-alt"
         >
           Cancel
         </button>
@@ -62,7 +67,7 @@ export default function DeleteButton({
         aria-label={`Delete ${label}`}
         title="Delete"
         onClick={() => setConfirming(true)}
-        className={cn("rounded-full p-2 text-ink/50 transition hover:bg-red-50 hover:text-red-600")}
+        className={cn("flex h-11 w-11 items-center justify-center rounded-full p-2 text-ink/80 transition hover:bg-red-50 hover:text-red-600")}
       >
         <Trash2 size={16} aria-hidden />
       </button>

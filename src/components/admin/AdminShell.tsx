@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BarChart3, ExternalLink, FolderKanban, LayoutDashboard, LogOut, Menu, Tags, X } from "lucide-react";
@@ -11,12 +11,19 @@ const NAV = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
   { href: "/admin/portfolios", label: "Portfolio", icon: FolderKanban, exact: false },
   { href: "/admin/services", label: "Services & Pricing", icon: Tags, exact: false },
-  { href: "/admin/analytics", label: "Analytics", icon: BarChart3, exact: false },
+  { href: "/admin/stats", label: "Site statistics", icon: BarChart3, exact: false },
 ] as const;
 
 export default function AdminShell({ email, children }: { email: string; children: React.ReactNode }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const drawer = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const element = drawer.current;
+    if (!element) return;
+    if (open && !element.open) element.showModal();
+    if (!open && element.open) element.close();
+  }, [open]);
 
   const sidebar = (
     <div className="flex h-full flex-col">
@@ -24,7 +31,7 @@ export default function AdminShell({ email, children }: { email: string; childre
         <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-primary text-sm font-bold text-white">S+</span>
         <div className="leading-tight">
           <p className="text-sm font-bold text-ink-dark">StackPlus Studio</p>
-          <p className="text-xs text-ink/50">Admin panel</p>
+          <p className="text-xs text-ink/80">Admin panel</p>
         </div>
       </div>
 
@@ -65,7 +72,7 @@ export default function AdminShell({ email, children }: { email: string; childre
             <LogOut size={18} aria-hidden /> Sign out
           </button>
         </form>
-        <p className="truncate px-4 pt-2 text-xs text-ink/50" title={email}>{email}</p>
+        <p className="truncate px-4 pt-2 text-xs text-ink/80" title={email}>{email}</p>
       </div>
     </div>
   );
@@ -75,13 +82,10 @@ export default function AdminShell({ email, children }: { email: string; childre
       {/* Desktop sidebar */}
       <aside className="hidden w-64 flex-shrink-0 border-r border-line bg-surface lg:block">{sidebar}</aside>
 
-      {/* Mobile drawer */}
-      {open && (
-        <div className="fixed inset-0 z-10 lg:hidden">
-          <button type="button" aria-label="Close menu" className="absolute inset-0 bg-ink-dark/40" onClick={() => setOpen(false)} />
-          <aside className="absolute inset-y-0 left-0 w-72 bg-surface shadow-xl">{sidebar}</aside>
-        </div>
-      )}
+      <dialog ref={drawer} id="admin-navigation" aria-label="Admin navigation" onCancel={(event) => { event.preventDefault(); setOpen(false); }} className="fixed inset-y-0 left-0 m-0 h-dvh max-h-none w-[min(288px,calc(100vw-2rem))] max-w-none border-0 bg-surface p-0 shadow-xl backdrop:bg-ink-dark/40">
+        <button type="button" aria-label="Close admin menu" onClick={() => setOpen(false)} className="absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-full hover:bg-surface-alt"><X size={20} aria-hidden /></button>
+        {sidebar}
+      </dialog>
 
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex items-center justify-between border-b border-line bg-surface px-4 py-3 lg:hidden">
@@ -89,15 +93,17 @@ export default function AdminShell({ email, children }: { email: string; childre
           <button
             type="button"
             aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="admin-navigation"
             onClick={() => setOpen((v) => !v)}
-            className="rounded-full p-2 hover:bg-surface-alt"
+            className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-surface-alt"
           >
             {open ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}
           </button>
         </div>
-        <main className="flex-1 overflow-y-auto">
+        <div role="region" aria-label="Admin content" className="flex-1 overflow-y-auto">
           <div className="mx-auto max-w-6xl px-4 py-8 sm:px-8">{children}</div>
-        </main>
+        </div>
       </div>
     </div>
   );

@@ -1,10 +1,10 @@
-import type { Portfolio } from "@/generated/prisma/client";
+import type { PortfolioSummary } from "@/lib/types";
 import ProjectCard from "./ProjectCard";
 
 const MAX_FEATURED = 3;
 
 /** Featured besar di atas (maks 3, satu per baris), sisanya grid 3/2/1 kolom. */
-export default function ProjectGrid({ projects }: { projects: Portfolio[] }) {
+export default function ProjectGrid({ projects }: { projects: PortfolioSummary[] }) {
   const featured = projects.filter((p) => p.featured).slice(0, MAX_FEATURED);
   const featuredIds = new Set(featured.map((p) => p.id));
   const rest = projects.filter((p) => !featuredIds.has(p.id));

@@ -1,12 +1,7 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Client from "./Client";
 
-export const metadata: Metadata = {
-  title: "Mobile App Development (iOS & Android)",
-  description:
-    "Build fast, scalable iOS and Android apps with StackPlus Studio. Clear packages for e-commerce, LMS and HRIS mobile apps.",
-  alternates: { canonical: "/service/mobile-development" },
-};
+export const metadata = pageMetadata("Mobile app development", "Explore mobile app packages for e-commerce, learning and HR workflows. Discuss your iOS and Android requirements with StackPlus Studio.", "/service/mobile-development");
 
 export default function Page() {
   return <Client />;

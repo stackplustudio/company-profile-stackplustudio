@@ -8,7 +8,7 @@ import Image from "next/image";
 export default function ProjectImage({ src, alt, sizes, priority }: { src: string; alt: string; sizes: string; priority?: boolean }) {
   return (
     <div className="absolute inset-0 overflow-hidden bg-surface-alt">
-      <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover object-top" />
+      <Image src={src} alt={alt} fill sizes={sizes} preload={priority} className="object-cover object-top" />
     </div>
   );
 }

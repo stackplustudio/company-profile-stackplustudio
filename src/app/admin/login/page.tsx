@@ -14,7 +14,7 @@ export default function LoginPage() {
         <div className="mb-8 text-center">
           <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-[12px] bg-primary text-base font-bold text-white">S+</span>
           <h1 className="text-2xl font-bold tracking-tight text-ink-dark">Admin sign in</h1>
-          <p className="mt-1 text-sm text-ink/60">StackPlus Studio</p>
+          <p className="mt-1 text-sm text-ink/80">StackPlus Studio</p>
         </div>
 
         <form action={formAction} className="space-y-5">
