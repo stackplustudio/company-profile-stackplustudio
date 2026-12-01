@@ -1,73 +1,42 @@
-import Image from "next/image";
+import { Check } from "lucide-react";
+import LoadingImage from "@/components/ui/LoadingImage";
+
+const coreValues = ["Innovation", "Collaboration", "Integrity", "Passion", "Excellence"];
 
 export default function ValueSection() {
-  const coreValues = [
-    "Innovation",
-    "Collaboration",
-    "Integrity",
-    "Passion",
-    "Excellent"
-  ];
-
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-      
-      {/* Header Text */}
-      <div className="mb-12">
-        <p className="text-xs font-bold text-gray-600 tracking-widest uppercase mb-4">
-          › VALUE ‹
+    <section className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
+      <div className="mb-10 grid gap-6 md:grid-cols-12 md:items-end">
+        <div className="md:col-span-8">
+          <p className="editorial-label mb-4">What guides us</p>
+          <h2 className="max-w-4xl text-4xl font-semibold leading-[1.02] tracking-[-.05em] text-white sm:text-5xl lg:text-6xl">
+            How we decide when <span className="text-accent">the brief gets complex.</span>
+          </h2>
+        </div>
+        <p className="max-w-md text-sm leading-6 text-ink md:col-span-4 md:justify-self-end">
+          These values shape the way we work with one another and with every team that trusts us with a project.
         </p>
-        <h2 className="text-5xl md:text-6xl font-medium text-ink leading-[1.1] tracking-tight">
-          Creating Smart Lasting <br />
-          <span className="text-primary font-bold">Digital Solutions</span>
-        </h2>
       </div>
 
-      {/* Image & Glassmorphism Card Container */}
-      <div className="relative w-full h-[500px] md:h-[600px] bg-gray-200 rounded-3xl overflow-hidden shadow-xl">
-        
-        {/* Latar Belakang Gambar */}
-        <Image 
-          src="/images/areakerja_landscape1.jpeg" // Pastikan nama file ini sesuai dengan yang ada di foldermu
-          alt="Tim Meeting StackPlus" 
-          fill sizes="100vw"
-          className="object-cover" 
-        />
-
-        {/* Gradient gelap opsional agar card glassmorphism lebih menonjol jika fotonya terlalu terang */}
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-black/10 to-black/40"></div>
-
-        {/* Glassmorphism Card - Core Values */}
-        <div className="absolute right-4 md:right-12 lg:right-20 top-1/2 -translate-y-1/2 w-[280px] md:w-[320px] bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-8 shadow-2xl">
-          
-          <h3 className="text-white text-2xl font-medium mb-4">Core Values</h3>
-          
-          {/* Garis Pemisah */}
-          <div className="w-full h-px bg-white/20 mb-6"></div>
-          
-          {/* List Values */}
-          <ul className="space-y-4 mb-8">
-            {coreValues.map((value, index) => (
-              <li key={index} className="flex items-center gap-3">
-                <div className="flex-shrink-0">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="12" cy="12" r="10" fill="#0053f1"/>
-                    <path d="M8 12L11 15L16 9" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                </div>
-                <span className="text-white text-base font-medium">{value}</span>
-              </li>
-            ))}
-          </ul>
-          
-          {/* Footer Card */}
-          <p className="text-white text-xs mt-4 pt-4 border-t border-white/10">
-            © 2026 Stackplus Studio
-          </p>
-          
+      <div className="relative min-h-[500px] overflow-hidden rounded-2xl border border-line bg-surface-alt sm:min-h-[560px]">
+        <LoadingImage src="/images/areakerja_landscape1.jpeg" alt="StackPlus team working together in the studio" sizes="(min-width: 1440px) 1392px, 100vw" className="object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-background/5 sm:bg-gradient-to-r sm:from-background/90 sm:via-background/35 sm:to-transparent" aria-hidden="true" />
+        <div className="relative flex min-h-[500px] items-end p-5 sm:min-h-[560px] sm:p-8 lg:p-12">
+          <div className="w-full max-w-xl rounded-2xl border border-white/15 bg-background/85 p-6 backdrop-blur-sm sm:p-8">
+            <p className="editorial-label mb-3">Core values</p>
+            <h3 className="mb-6 text-2xl font-semibold tracking-tight text-white sm:text-3xl">Principles in practice</h3>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {coreValues.map((value) => (
+                <li key={value} className="flex min-h-12 items-center gap-3 border-t border-line py-3 text-sm font-medium text-white">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-background"><Check size={14} strokeWidth={3} aria-hidden="true" /></span>
+                  {value}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 border-t border-line pt-4 text-xs text-ink">StackPlus Studio</p>
+          </div>
         </div>
       </div>
-
     </section>
   );
 }

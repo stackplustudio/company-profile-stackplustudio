@@ -3,12 +3,12 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 body {
-  background-color: #FCFBF6;
-  color: #111827;
+  background-color: #090a0d;
+  color: #f2f1ec;
 }
 
 html {
@@ -24,11 +24,84 @@ html {
   opacity: 1;
   transform: none;
 }
+
+.public-content .text-gray-600,
+.public-content .text-gray-700,
+.public-content .text-gray-800,
+.public-content .text-gray-900 {
+  color: #b1b4bd;
+}
+
+.public-content .bg-white,
+.public-content .bg-gray-50,
+.public-content .bg-gray-100,
+.public-content .bg-gray-200 {
+  background-color: #111318;
+}
+
+.public-content .border-gray-100,
+.public-content .border-gray-200,
+.public-content .border-gray-300 {
+  border-color: #2b2d34;
+}
+
+.public-content input:not([type="checkbox"]):not([type="radio"]),
+.public-content textarea,
+.public-content select {
+  color-scheme: light;
+  background-color: #f2f1ec;
+  color: #16171b;
+}
+
+.public-content input::placeholder,
+.public-content textarea::placeholder {
+  color: #62656d;
+}
+
+.public-content ::selection {
+  background: #d8f76a;
+  color: #090a0d;
+}
+
+.editorial-label {
+  color: #d8f76a;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.card-swipe {
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.card-swipe::-webkit-scrollbar { display: none; }
+.card-swipe > * { scroll-snap-align: start; }
+
+.comet-outline__orbit {
+  transform-origin: 20px 20px;
+  animation: comet-orbit 1.15s linear infinite;
+}
+@keyframes comet-orbit { to { transform: rotate(360deg); } }
+
+.text-ink {
+  color: #b1b4bd;
+}
+
+.text-ink-dark {
+  color: #f2f1ec;
+}
+
+.public-content .text-primary {
+  color: #8198ff;
+}
 @layer base {
   :where(a[href], button, summary, [role="button"], [role="tab"], [role="switch"], select, label[for], label:has(input[type="checkbox"]), label:has(input[type="radio"])) { cursor: pointer; }
   :where(button:disabled, input:disabled, select:disabled) { cursor: not-allowed; }
   :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
-    outline: 3px solid #0053F1 !important;
+    outline: 3px solid #d8f76a !important;
     outline-offset: 3px;
     box-shadow: 0 0 0 3px #FFFFFF;
   }

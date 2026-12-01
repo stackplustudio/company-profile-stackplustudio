@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { LoadingSpinner } from "@/components/ui/LoadingState";
 import { FORMSUBMIT_ACTION, SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -32,7 +33,7 @@ export default function InquiryForm({ id, full = false, onBlue = false, subject 
         <div><label htmlFor={`${id}-subject`} className="mb-2 block text-sm font-semibold">What would you like to discuss?</label><input id={`${id}-subject`} name="subject" required maxLength={200} className={fieldClass} /></div>
         <div><label htmlFor={`${id}-message`} className="mb-2 block text-sm font-semibold">Project details</label><textarea id={`${id}-message`} name="message" required maxLength={5000} rows={5} className={fieldClass} /></div>
       </>}
-      <button type="submit" disabled={status === "sending"} className="min-h-11 w-full rounded-xl bg-primary px-6 py-3 text-sm font-bold text-white hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-60">{status === "sending" ? "Sending enquiry…" : full ? "Send project enquiry" : "Request an email reply"}</button>
+      <button type="submit" disabled={status === "sending"} aria-busy={status === "sending"} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-white hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-60">{status === "sending" && <LoadingSpinner size={16} />}{status === "sending" ? "Sending enquiry…" : full ? "Send project enquiry" : "Request an email reply"}</button>
       <p className="text-xs leading-relaxed text-gray-600">FormSubmit processes this enquiry. <Link href="/privacy" className="font-semibold text-primary underline">How we handle your information</Link></p>
     </form>
     <div role="status" aria-live="polite" className={cn("mt-3 text-sm leading-relaxed", onBlue ? "text-white" : "text-ink-dark")}>

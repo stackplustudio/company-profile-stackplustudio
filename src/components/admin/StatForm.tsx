@@ -8,6 +8,7 @@ import { STAT_ICONS, STAT_SOURCES } from "@/lib/categories";
 import { experienceYears } from "@/lib/stats";
 import type { StatInput } from "@/lib/validation";
 import { buttonStyles } from "@/components/ui/Button";
+import { LoadingSpinner } from "@/components/ui/LoadingState";
 import { Card } from "./ui";
 import { Field, SelectInput, TextInput, Toggle } from "./fields";
 
@@ -119,7 +120,8 @@ export default function StatForm({ id, initial }: { id?: string; initial?: StatI
         <p role="alert" className="min-w-0 basis-full break-words text-sm font-medium text-red-600 empty:hidden">{error}</p>
         <div className="flex flex-shrink-0 items-center gap-3">
           <Link href="/admin/stats" className={buttonStyles("outline", "md")}>Cancel</Link>
-          <button type="submit" disabled={pending} className={buttonStyles("primary", "md")}>
+          <button type="submit" disabled={pending} aria-busy={pending} className={buttonStyles("primary", "md")}>
+            {pending && <LoadingSpinner size={16} />}
             {pending ? "Saving…" : id ? "Save changes" : "Create card"}
           </button>
         </div>

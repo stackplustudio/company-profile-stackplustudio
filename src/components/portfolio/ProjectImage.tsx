@@ -1,4 +1,4 @@
-import Image from "next/image";
+import LoadingImage from "@/components/ui/LoadingImage";
 
 /**
  * Gambar memenuhi seluruh kartu (tanpa pita kosong). Bagian yang berlebih dipotong dari
@@ -6,9 +6,5 @@ import Image from "next/image";
  * Induknya harus `relative` dan punya ukuran.
  */
 export default function ProjectImage({ src, alt, sizes, priority }: { src: string; alt: string; sizes: string; priority?: boolean }) {
-  return (
-    <div className="absolute inset-0 overflow-hidden bg-surface-alt">
-      <Image src={src} alt={alt} fill sizes={sizes} preload={priority} className="object-cover object-top" />
-    </div>
-  );
+  return <LoadingImage src={src} alt={alt} sizes={sizes} priority={priority} fallbackSrc="/images/iPhone 16 Pro.png" fallbackAlt="StackPlus Studio website mockup" className="object-cover object-top" />;
 }

@@ -20,7 +20,12 @@ const STATIC: { path: string; priority: number; changeFrequency: "weekly" | "mon
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const projects = await getPublishedPortfolios();
+  let projects: Awaited<ReturnType<typeof getPublishedPortfolios>> = [];
+  try {
+    projects = await getPublishedPortfolios();
+  } catch {
+    projects = [];
+  }
   return [
     ...STATIC.map((s) => ({
       url: `${SITE.url}${s.path}`,

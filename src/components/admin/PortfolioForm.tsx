@@ -6,6 +6,7 @@ import { savePortfolio } from "@/app/admin/actions";
 import { MAX_PORTFOLIO_IMAGES, PORTFOLIO_CATEGORIES } from "@/lib/categories";
 import type { PortfolioInput } from "@/lib/validation";
 import { buttonStyles } from "@/components/ui/Button";
+import { LoadingSpinner } from "@/components/ui/LoadingState";
 import { Card } from "./ui";
 import { ChipsField, Field, LinesField, SelectInput, TextArea, TextInput, Toggle } from "./fields";
 import ImageUploader from "./ImageUploader";
@@ -151,7 +152,8 @@ export default function PortfolioForm({ id, initial }: { id?: string; initial?: 
         <p role="alert" className="min-w-0 basis-full break-words text-sm font-medium text-red-600 empty:hidden">{error}</p>
         <div className="flex flex-shrink-0 items-center gap-3">
           <Link href="/admin/portfolios" className={buttonStyles("outline", "md")}>Cancel</Link>
-          <button type="submit" disabled={pending || uploading} className={buttonStyles("primary", "md")}>
+          <button type="submit" disabled={pending || uploading} aria-busy={pending || uploading} className={buttonStyles("primary", "md")}>
+            {(pending || uploading) && <LoadingSpinner size={16} />}
             {uploading ? "Uploading images…" : pending ? "Saving…" : id ? "Save changes" : "Create project"}
           </button>
         </div>

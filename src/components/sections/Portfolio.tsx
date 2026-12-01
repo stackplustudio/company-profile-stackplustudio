@@ -1,54 +1,26 @@
 import Link from "next/link";
-import ProjectMarquee from "@/components/portfolio/ProjectMarquee";
-import ProjectTile from "@/components/portfolio/ProjectTile";
-import Reveal from "@/components/ui/Reveal";
-import { buttonStyles } from "@/components/ui/Button";
+import { ArrowUpRight } from "lucide-react";
+import ProjectImage from "@/components/portfolio/ProjectImage";
+import { portfolioCategoryLabel } from "@/lib/categories";
 import { getLatestPortfolios } from "@/lib/queries";
 
-const MARQUEE_MIN = 4; // di bawah ini tampil sebagai grid biasa
-
-/** Home: proyek (featured lebih dulu) dalam dua baris yang berjalan berlawanan arah. */
 export default async function Portfolio() {
-  const projects = await getLatestPortfolios(12);
-
-  return (
-    <section id="portfolio" className="py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-14 flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
-          <div className="max-w-2xl">
-            <p className="mb-4 text-xs font-bold uppercase tracking-widest text-gray-600">› PORTFOLIO ‹</p>
-            <h2 className="text-4xl font-bold leading-tight text-gray-900 md:text-5xl">
-              Our Digital <br className="hidden md:block" />
-              <span className="text-primary">Creations</span>
-            </h2>
-          </div>
-          <div className="flex max-w-sm flex-col items-start text-left">
-            <p className="mb-6 text-sm leading-relaxed text-gray-600">
-              A glimpse into the digital solutions we have crafted for forward-thinking brands. We don&apos;t just build products, we build solutions.
-            </p>
-            <Link href="/portfolio" className={buttonStyles("secondary", "md")}>
-              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-red-500" /> View All Projects
-            </Link>
-          </div>
-        </div>
-
-        {projects.length === 0 && (
-          <div className="rounded-[16px] border border-line bg-surface py-20 text-center text-ink/80">New projects are coming soon.</div>
-        )}
-
-        {projects.length > 0 && projects.length < MARQUEE_MIN && (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {projects.map((p, i) => (
-              <Reveal key={p.id} delay={i * 90} className="h-full">
-                <ProjectTile project={p} />
-              </Reveal>
-            ))}
-          </div>
-        )}
-      </div>
-
-      {/* Marquee tampil selebar layar */}
-      {projects.length >= MARQUEE_MIN && <ProjectMarquee projects={projects} />}
-    </section>
-  );
+  const projects = await getLatestPortfolios(4);
+  return <section id="portfolio" className="border-y border-line bg-surface py-20 text-white sm:py-28">
+    <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+      <div className="mb-12 grid gap-6 md:grid-cols-12 md:items-end"><div className="md:col-span-8"><p className="editorial-label mb-4">Selected work</p><h2 className="text-4xl font-semibold leading-[1.05] tracking-[-0.05em] sm:text-5xl lg:text-6xl">Products we have shipped.</h2><p className="mt-4 max-w-xl text-sm leading-6 text-ink sm:text-base">Explore websites, mobile applications, and AI systems built by the StackPlus Studio team.</p></div><Link href="/portfolio" className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-white underline decoration-accent underline-offset-4 hover:text-accent md:col-span-4 md:justify-self-end">All projects <ArrowUpRight size={15} aria-hidden="true" /></Link></div>
+      {projects.length === 0 ? <div className="border-y border-line py-16 text-center text-ink">New projects are coming soon.</div> : <div className="grid gap-x-5 gap-y-10 md:grid-cols-2">
+        {projects.map((project, index) => {
+          const cover = project.images[0];
+          return <Link key={project.id} href={`/portfolio/${project.slug}`} className={`group block ${index === 0 ? "md:col-span-2" : ""}`}>
+            <div className={`relative w-full overflow-hidden rounded-xl border border-line bg-background ${index === 0 ? "aspect-[16/8]" : "aspect-[4/3]"}`}>
+              {cover ? <ProjectImage src={cover} alt={`${project.title} preview`} sizes={index === 0 ? "(min-width: 768px) 90vw, 100vw" : "(min-width: 768px) 45vw, 100vw"} /> : <div className="flex h-full items-center justify-center text-sm text-ink">No preview image</div>}
+              <span className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-accent text-background transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"><ArrowUpRight size={18} aria-hidden="true" /></span>
+            </div>
+            <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between"><div><h3 className="text-xl font-semibold text-white sm:text-2xl">{project.title}</h3><p className="mt-1 max-w-2xl text-sm leading-6 text-ink">{project.summary}</p></div><p className="shrink-0 text-xs font-semibold uppercase tracking-[0.12em] text-ink">{portfolioCategoryLabel(project.category)} <span className="px-1 text-accent">/</span> {project.year}</p></div>
+          </Link>;
+        })}
+      </div>}
+    </div>
+  </section>;
 }

@@ -92,7 +92,7 @@ export default async function ProjectPage({ params }: Props) {
           </nav>
 
           {hero && (
-            <div className="relative mb-10 aspect-[16/9] overflow-hidden rounded-[16px] border border-line bg-surface-alt">
+            <div className="relative mb-10 aspect-[16/9] overflow-hidden rounded-2xl border border-line bg-surface-alt">
               <ProjectImage src={hero} alt={`${project.title} main preview`} priority sizes="(min-width: 1024px) 1024px, 100vw" />
             </div>
           )}
@@ -133,13 +133,14 @@ export default async function ProjectPage({ params }: Props) {
 
           {gallery.length > 0 && (
             <Section title="Gallery">
-              <div className="grid gap-4 sm:grid-cols-2">
+              <p className="mb-3 text-xs text-ink sm:hidden">Swipe through the project images</p>
+              <ul role="region" aria-label={`${project.title} project gallery`} tabIndex={0} className="card-swipe hide-scrollbar grid grid-flow-col auto-cols-[minmax(280px,86vw)] gap-4 overflow-x-auto pb-4 sm:grid-flow-row sm:auto-cols-auto sm:grid-cols-2 sm:overflow-visible sm:pb-0">
                 {gallery.map((src, i) => (
-                  <div key={src} className="relative aspect-[16/10] overflow-hidden rounded-[16px] border border-line bg-surface-alt">
-                    <ProjectImage src={src} alt={`${project.title} screenshot ${i + 2}`} sizes="(min-width: 640px) 50vw, 100vw" />
-                  </div>
+                  <li key={src} className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-line bg-surface-alt">
+                    <ProjectImage src={src} alt={`${project.title} screenshot ${i + 2}`} sizes="(min-width: 640px) 50vw, 86vw" />
+                  </li>
                 ))}
-              </div>
+              </ul>
             </Section>
           )}
 

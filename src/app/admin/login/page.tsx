@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { loginAction } from "../actions";
 import { buttonStyles } from "@/components/ui/Button";
+import { LoadingSpinner } from "@/components/ui/LoadingState";
 import { Field, TextInput } from "@/components/admin/fields";
 
 export default function LoginPage() {
@@ -29,7 +30,8 @@ export default function LoginPage() {
             <p role="alert" className="rounded-[12px] bg-red-50 p-3 text-center text-xs font-bold text-red-600">{state.error}</p>
           )}
 
-          <button type="submit" disabled={pending} className={buttonStyles("primary", "lg", "w-full")}>
+          <button type="submit" disabled={pending} aria-busy={pending} className={buttonStyles("primary", "lg", "w-full")}>
+            {pending && <LoadingSpinner size={16} />}
             {pending ? "Signing in…" : "Sign in"}
           </button>
         </form>
